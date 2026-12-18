@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "AeroStudio — Full-Stack Drone Flight Controller IDE (VS Code Dark Modern / KiCad / LTspice / VMware / Official Datasheet Sync)",
   "main": "main.js",
-  "author": "STARKDFOREVER",
+  "author": "STARKDFOREVER <stark@aerostudio.dev>",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -15,5 +15,6 @@
   "devDependencies": {
     "electron": "^32.2.0",
     "electron-builder": "^25.1.8"
-  }
+  },
+  "homepage": "https://github.com/STARKDFOREVER/AeroStudio"
 }
