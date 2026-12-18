@@ -2,26 +2,45 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "STM32H743 SWD Debug (OpenOCD / ST-Link V3)",
+      "name": "AeroStudio: Debug STM32H743 via OpenOCD + ST-Link (Cortex-Debug)",
       "cwd": "${workspaceFolder}",
-      "executable": "./build/aeroforge_stm32h743.elf",
+      "executable": "${workspaceFolder}/build/aerostudio_fc.elf",
       "request": "launch",
       "type": "cortex-debug",
+      "runToEntryPoint": "main",
       "servertype": "openocd",
       "device": "STM32H743VI",
-      "configFiles": ["interface/stlink.cfg", "target/stm32h7x.cfg"],
-      "svdFile": "boards/stm32h743/STM32H743.svd",
-      "runToEntryPoint": "main",
-      "rttConfig": { "enabled": true, "address": "auto", "decoders": [{ "port": 0, "type": "console" }] }
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32h7x.cfg"
+      ],
+      "swoConfig": {
+        "enabled": true,
+        "cpuFrequency": 480000000,
+        "swoFrequency": 2000000,
+        "source": "probe",
+        "decoders": [
+          { "type": "console", "label": "ITM Flight Log", "port": 0 }
+        ]
+      }
     },
     {
-      "name": "AeroForge SITL 6-DoF Debug (GDB)",
-      "type": "cppdbg",
+      "name": "AeroStudio: Debug STM32H743 via probe-rs (RTT Real-Time Telemetry)",
+      "type": "probe-rs-debug",
       "request": "launch",
-      "program": "${workspaceFolder}/build/aeroforge_cli",
-      "args": ["--mode", "benchmark"],
       "cwd": "${workspaceFolder}",
-      "MIMode": "gdb"
+      "chip": "STM32H743VITx",
+      "flashingConfig": {
+        "flashingEnabled": true,
+        "resetAfterFlashing": true
+      },
+      "coreConfigs": [
+        {
+          "coreIndex": 0,
+          "programBinary": "${workspaceFolder}/build/aerostudio_fc.elf",
+          "rttEnabled": true
+        }
+      ]
     }
   ]
 }

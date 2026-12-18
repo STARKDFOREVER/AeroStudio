@@ -1,8 +1,8 @@
 {
   "name": "aerostudio-workbench",
-  "displayName": "AeroStudio Flight Controller Suite",
-  "description": "Built-in Code - OSS extension integrating PX4, ArduPilot, KiCad, LTspice/ngspice, QGroundControl, Gazebo/ROS2/Zenoh, Official Chip Datasheets, and Multi-LLM MCP Agent.",
-  "version": "2.0.0",
+  "displayName": "AeroStudio Full-Stack Collaborative Integration",
+  "description": "Source-level integration for 33 mature open-source software/hardware codebases, cross-module HW/SW/MCAD collaborative design bus, and modular AI Agent design skills for native VS Code + Copilot.",
+  "version": "6.0.0",
   "publisher": "aerostudio",
   "engines": {
     "vscode": "^1.95.0"
@@ -10,7 +10,7 @@
   "categories": [
     "Debuggers",
     "Programming Languages",
-    "Visualization",
+    "Chat",
     "Other"
   ],
   "activationEvents": [
@@ -22,158 +22,130 @@
       "activitybar": [
         {
           "id": "aerostudio-fc",
-          "title": "AeroStudio Flight Controller",
-          "icon": "media/icon.png"
+          "title": "AeroStudio 全栈协同设计",
+          "icon": "media/aerostudio-activity.svg"
         },
         {
           "id": "aerostudio-datasheets",
-          "title": "Official Chip Datasheets",
+          "title": "官方芯片数据手册",
           "icon": "$(book)"
-        },
-        {
-          "id": "aerostudio-ai",
-          "title": "AeroStudio AI Agent",
-          "icon": "$(sparkle)"
         }
       ]
     },
     "views": {
       "aerostudio-fc": [
         {
-          "id": "aerostudio.upstreamTree",
-          "name": "Upstream Tools (PX4 / KiCad / QGC / Zenoh)"
+          "id": "aerostudio.collabTree",
+          "name": "跨模块协同设计 (ECAD / MCAD / 固件 / 仿真)"
         },
         {
-          "id": "aerostudio.hardwareTree",
-          "name": "MCU / RTOS / SWD & Circuit Lab"
+          "id": "aerostudio.designSkillsTree",
+          "name": "AI 工程设计技能库 (Design Skills)"
+        },
+        {
+          "id": "aerostudio.upstreamSourcesTree",
+          "name": "开源源码树 (upstream/ · 8 大领域 33 项)"
         }
       ],
       "aerostudio-datasheets": [
         {
           "id": "aerostudio.datasheetsTree",
-          "name": "Official Manufacturer PDFs"
-        }
-      ],
-      "aerostudio-ai": [
-        {
-          "type": "webview",
-          "id": "aerostudio.aiChatView",
-          "name": "Multi-LLM MCP Agent"
+          "name": "官方原厂 PDF 手册 (12 款核心芯片)"
         }
       ]
     },
-    "commands": [
+    "chatParticipants": [
       {
-        "command": "aerostudio.cloneUpstreamAll",
-        "title": "AeroStudio: Clone & Integrate Upstream Repos (PX4/ArduPilot/KiCad/QGC/Zenoh)"
-      },
-      {
-        "command": "aerostudio.launchKiCad",
-        "title": "AeroStudio: Open FC 4-Layer PCB in KiCad"
-      },
-      {
-        "command": "aerostudio.runSpice",
-        "title": "AeroStudio: Run ngspice / SPICE Bode & Transient Analysis"
-      },
-      {
-        "command": "aerostudio.runPx4Sitl",
-        "title": "AeroStudio: Launch PX4 SITL + Gazebo Harmonic"
-      },
-      {
-        "command": "aerostudio.runArduSitl",
-        "title": "AeroStudio: Launch ArduPilot SITL"
-      },
-      {
-        "command": "aerostudio.launchQgc",
-        "title": "AeroStudio: Launch QGroundControl GCS"
-      },
-      {
-        "command": "aerostudio.startZenohBridge",
-        "title": "AeroStudio: Start ROS 1 / ROS 2 Eclipse Zenoh Bridge"
-      },
-      {
-        "command": "aerostudio.launchVm",
-        "title": "AeroStudio: Launch Companion Linux VM (QEMU/VMware)"
-      },
-      {
-        "command": "aerostudio.buildFirmware",
-        "title": "AeroStudio: Build & Test C++20 Flight Controller Core"
-      },
-      {
-        "command": "aerostudio.flashSwd",
-        "title": "AeroStudio: Flash STM32 via OpenOCD / ST-Link SWD"
-      },
-      {
-        "command": "aerostudio.syncDatasheets",
-        "title": "AeroStudio: Check & Sync Official Chip Datasheets",
-        "icon": "$(sync)"
-      },
-      {
-        "command": "aerostudio.openDatasheetUrl",
-        "title": "AeroStudio: Open Official Manufacturer PDF"
-      },
-      {
-        "command": "aerostudio.configureAiApi",
-        "title": "AeroStudio: Import Custom OpenAI-Compatible Agent API"
+        "id": "aerostudio.assistant",
+        "name": "aerostudio",
+        "fullName": "AeroStudio 全栈软硬件协同设计助手",
+        "description": "在原生 Copilot Chat 中调用工程设计技能、跨模块同步/一致性检查、KiCad DRC 与 33 个开源源码树",
+        "isSticky": false,
+        "commands": [
+          { "name": "skill", "description": "加载指定工程设计技能规范（如 pcb / spice / firmware / ecad-mcad / sitl / ros2）" },
+          { "name": "sync", "description": "从 aerostudio.project.json 同步生成 C++ 引脚头文件、Zephyr DeviceTree 与仿真参数" },
+          { "name": "check", "description": "运行跨模块软硬件引脚冲突、电压域与电源轨一致性检查" },
+          { "name": "sources", "description": "查看 33 个上游开源仓库在 upstream/ 中的克隆与编译状态" },
+          { "name": "drc", "description": "调用 kicad-cli 对工作区 .kicad_pcb 运行真实 DRC" },
+          { "name": "datasheet", "description": "查询 12 款核心芯片官方原厂数据手册" }
+        ]
       }
+    ],
+    "languageModelTools": [
+      {
+        "name": "aerostudio_list_upstream_sources",
+        "displayName": "AeroStudio: List 33 Upstream Open-Source Codebases",
+        "modelDescription": "Inspect clone and build status of all 33 integrated open-source repositories across IDE/Copilot, ECAD/SPICE, MCAD (FreeCAD/OpenSCAD), FPGA/HDL (Yosys/Verilator/PulseView), Flight Control, 3D Sim/Telemetry, Universal MCU/RTOS/PlatformIO, and ROS/VM.",
+        "inputSchema": { "type": "object", "properties": {} }
+      },
+      {
+        "name": "aerostudio_list_design_skills",
+        "displayName": "AeroStudio: List Engineering Design Skills",
+        "modelDescription": "List all available modular AeroStudio hardware/software/simulation engineering design skills.",
+        "inputSchema": { "type": "object", "properties": {} }
+      },
+      {
+        "name": "aerostudio_load_design_skill",
+        "displayName": "AeroStudio: Load Engineering Design Skill",
+        "modelDescription": "Load the full engineering methodology and checklist of a specific AeroStudio design skill (pcb-4layer-design, power-spice-integrity, firmware-rtos-realtime, ecad-mcad-collab, sitl-pid-tuning, ros2-zenoh-companion).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "skillName": { "type": "string", "description": "Skill name or keyword" }
+          },
+          "required": ["skillName"]
+        }
+      },
+      {
+        "name": "aerostudio_sync_hw_sw_design",
+        "displayName": "AeroStudio: Sync Hardware-Firmware-Sim Design Contract",
+        "modelDescription": "Generate synchronized C/C++ pin header, Zephyr DeviceTree overlay, and PX4/ROS2 simulation params from aerostudio.project.json.",
+        "inputSchema": { "type": "object", "properties": {} }
+      },
+      {
+        "name": "aerostudio_check_design_consistency",
+        "displayName": "AeroStudio: Check Cross-Module Design Consistency",
+        "modelDescription": "Audit aerostudio.project.json for pin conflicts, voltage-domain mismatches, and power rail errors, publishing diagnostics to VS Code Problems panel.",
+        "inputSchema": { "type": "object", "properties": {} }
+      },
+      {
+        "name": "aerostudio_run_kicad_drc",
+        "displayName": "AeroStudio: Run Real KiCad CLI PCB DRC",
+        "modelDescription": "Run real kicad-cli pcb drc on a .kicad_pcb file and publish violations into VS Code Problems panel.",
+        "inputSchema": {
+          "type": "object",
+          "properties": { "pcbPath": { "type": "string", "description": "Optional path to .kicad_pcb file" } }
+        }
+      },
+      {
+        "name": "aerostudio_lookup_datasheet",
+        "displayName": "AeroStudio: Lookup Official Chip Datasheets",
+        "modelDescription": "Look up verified official manufacturer PDF datasheet URLs for flight controller MCUs and sensors.",
+        "inputSchema": {
+          "type": "object",
+          "properties": { "query": { "type": "string", "description": "Chip part number or vendor keyword" } }
+        }
+      }
+    ],
+    "commands": [
+      { "command": "aerostudio.refreshSources", "title": "AeroStudio: 刷新 33 个开源源码树与技能库", "icon": "$(refresh)" },
+      { "command": "aerostudio.cloneAllSources", "title": "AeroStudio: 按领域或全部拉取开源源码", "icon": "$(cloud-download)" },
+      { "command": "aerostudio.manageSourceRepo", "title": "AeroStudio: 管理上游开源仓库（克隆/编译/运行/导出补丁）" },
+      { "command": "aerostudio.syncHwSwDesign", "title": "AeroStudio: 同步硬件引脚契约 → 固件/DeviceTree/仿真" },
+      { "command": "aerostudio.checkDesignConsistency", "title": "AeroStudio: 运行跨模块设计一致性检查" },
+      { "command": "aerostudio.exportEcadToMcad", "title": "AeroStudio: 导出 KiCad 3D STEP 给 FreeCAD (ECAD→MCAD)" },
+      { "command": "aerostudio.openProjectContract", "title": "AeroStudio: 打开协同设计契约 aerostudio.project.json" },
+      { "command": "aerostudio.openDesignSkill", "title": "AeroStudio: 查看工程设计技能文档" },
+      { "command": "aerostudio.kicadDrc", "title": "AeroStudio: KiCad CLI 运行真实 PCB DRC" },
+      { "command": "aerostudio.syncDatasheets", "title": "AeroStudio: 同步并刷新官方芯片数据手册", "icon": "$(sync)" },
+      { "command": "aerostudio.openDatasheetUrl", "title": "AeroStudio: 打开官方原厂 PDF 手册" }
     ],
     "menus": {
       "view/title": [
-        {
-          "command": "aerostudio.syncDatasheets",
-          "when": "view == aerostudio.datasheetsTree",
-          "group": "navigation"
-        },
-        {
-          "command": "aerostudio.cloneUpstreamAll",
-          "when": "view == aerostudio.upstreamTree",
-          "group": "navigation"
-        }
+        { "command": "aerostudio.cloneAllSources", "when": "view == aerostudio.upstreamSourcesTree", "group": "navigation" },
+        { "command": "aerostudio.refreshSources", "when": "view == aerostudio.upstreamSourcesTree", "group": "navigation" },
+        { "command": "aerostudio.syncDatasheets", "when": "view == aerostudio.datasheetsTree", "group": "navigation" }
       ]
-    },
-    "configuration": {
-      "title": "AeroStudio",
-      "properties": {
-        "aerostudio.targetMcu": {
-          "type": "string",
-          "default": "STM32H743VI",
-          "enum": [
-            "STM32H743VI",
-            "STM32H753VI",
-            "STM32F405RG",
-            "STM32F722RE",
-            "STM32G474CE",
-            "ESP32-S3",
-            "RP2350"
-          ],
-          "description": "Target flight controller MCU."
-        },
-        "aerostudio.rtos": {
-          "type": "string",
-          "default": "Apache NuttX",
-          "enum": [
-            "Apache NuttX",
-            "ChibiOS/RT",
-            "Zephyr RTOS",
-            "FreeRTOS",
-            "RT-Thread",
-            "Bare-Metal DMA-ISR",
-            "Rust Embassy/RTIC",
-            "PREEMPT_RT Linux"
-          ],
-          "description": "Target OSAL / RTOS."
-        },
-        "aerostudio.ai.baseUrl": {
-          "type": "string",
-          "default": "https://api.openai.com/v1/chat/completions",
-          "description": "Custom OpenAI-compatible AI Agent API endpoint (DeepSeek / OpenAI / Qwen / vLLM / Ollama)."
-        },
-        "aerostudio.ai.model": {
-          "type": "string",
-          "default": "deepseek-chat",
-          "description": "Model ID for the custom AI Agent."
-        }
-      }
     }
   }
 }

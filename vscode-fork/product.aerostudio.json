@@ -31,10 +31,10 @@
   "linuxDesktopName": "com.visualstudio.CodeOSS",
   "linuxIconName": "aerostudio",
   "licenseFileName": "LICENSE.txt",
-  "reportIssueUrl": "https://github.com/aerostudio-ide/aerostudio/issues/new",
+  "reportIssueUrl": "https://github.com/microsoft/vscode/issues/new",
   "nodejsArtifactFeed": "",
   "electronArtifactFeed": "",
-  "urlProtocol": "aerostudio",
+  "urlProtocol": "code-oss",
   "agentsTelemetryAppName": "agents",
   "webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
   "builtInExtensions": [
@@ -250,6 +250,8 @@
   "extensionsGallery": {
     "serviceUrl": "https://open-vsx.org/vscode/gallery",
     "itemUrl": "https://open-vsx.org/vscode/item",
-    "resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}"
+    "resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
+    "controlUrl": "",
+    "recommendationsUrl": ""
   }
 }

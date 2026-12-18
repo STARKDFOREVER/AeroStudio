@@ -2,6 +2,38 @@
 	path = upstream/vscode
 	url = https://github.com/microsoft/vscode.git
 	shallow = true
+[submodule "upstream/vscode-copilot-chat"]
+	path = upstream/vscode-copilot-chat
+	url = https://github.com/microsoft/vscode-copilot-chat.git
+	shallow = true
+[submodule "upstream/kicad"]
+	path = upstream/kicad
+	url = https://github.com/KiCad/kicad-source-mirror.git
+	shallow = true
+[submodule "upstream/ngspice"]
+	path = upstream/ngspice
+	url = https://github.com/imr/ngspice.git
+	shallow = true
+[submodule "upstream/FreeCAD"]
+	path = upstream/FreeCAD
+	url = https://github.com/FreeCAD/FreeCAD.git
+	shallow = true
+[submodule "upstream/openscad"]
+	path = upstream/openscad
+	url = https://github.com/openscad/openscad.git
+	shallow = true
+[submodule "upstream/yosys"]
+	path = upstream/yosys
+	url = https://github.com/YosysHQ/yosys.git
+	shallow = true
+[submodule "upstream/verilator"]
+	path = upstream/verilator
+	url = https://github.com/verilator/verilator.git
+	shallow = true
+[submodule "upstream/pulseview"]
+	path = upstream/pulseview
+	url = https://github.com/sigrokproject/pulseview.git
+	shallow = true
 [submodule "upstream/PX4-Autopilot"]
 	path = upstream/PX4-Autopilot
 	url = https://github.com/PX4/PX4-Autopilot.git
@@ -10,15 +42,91 @@
 	path = upstream/ardupilot
 	url = https://github.com/ArduPilot/ardupilot.git
 	shallow = true
+[submodule "upstream/betaflight"]
+	path = upstream/betaflight
+	url = https://github.com/betaflight/betaflight.git
+	shallow = true
+[submodule "upstream/mavlink"]
+	path = upstream/mavlink
+	url = https://github.com/mavlink/mavlink.git
+	shallow = true
+[submodule "upstream/Micro-XRCE-DDS-Agent"]
+	path = upstream/Micro-XRCE-DDS-Agent
+	url = https://github.com/eProsima/Micro-XRCE-DDS-Agent.git
+	shallow = true
 [submodule "upstream/qgroundcontrol"]
 	path = upstream/qgroundcontrol
 	url = https://github.com/mavlink/qgroundcontrol.git
 	shallow = true
-[submodule "upstream/kicad"]
-	path = upstream/kicad
-	url = https://github.com/KiCad/kicad-source-mirror.git
+[submodule "upstream/gz-sim"]
+	path = upstream/gz-sim
+	url = https://github.com/gazebosim/gz-sim.git
+	shallow = true
+[submodule "upstream/PlotJuggler"]
+	path = upstream/PlotJuggler
+	url = https://github.com/facontidavide/PlotJuggler.git
+	shallow = true
+[submodule "upstream/flight_review"]
+	path = upstream/flight_review
+	url = https://github.com/PX4/flight_review.git
+	shallow = true
+[submodule "upstream/STM32CubeH7"]
+	path = upstream/STM32CubeH7
+	url = https://github.com/STMicroelectronics/STM32CubeH7.git
+	shallow = true
+[submodule "upstream/esp-idf"]
+	path = upstream/esp-idf
+	url = https://github.com/espressif/esp-idf.git
+	shallow = true
+[submodule "upstream/pico-sdk"]
+	path = upstream/pico-sdk
+	url = https://github.com/raspberrypi/pico-sdk.git
+	shallow = true
+[submodule "upstream/nuttx"]
+	path = upstream/nuttx
+	url = https://github.com/apache/nuttx.git
+	shallow = true
+[submodule "upstream/zephyr"]
+	path = upstream/zephyr
+	url = https://github.com/zephyrproject-rtos/zephyr.git
+	shallow = true
+[submodule "upstream/FreeRTOS-Kernel"]
+	path = upstream/FreeRTOS-Kernel
+	url = https://github.com/FreeRTOS/FreeRTOS-Kernel.git
+	shallow = true
+[submodule "upstream/rt-thread"]
+	path = upstream/rt-thread
+	url = https://github.com/RT-Thread/rt-thread.git
+	shallow = true
+[submodule "upstream/embassy"]
+	path = upstream/embassy
+	url = https://github.com/embassy-rs/embassy.git
+	shallow = true
+[submodule "upstream/platformio-core"]
+	path = upstream/platformio-core
+	url = https://github.com/platformio/platformio-core.git
+	shallow = true
+[submodule "upstream/openocd"]
+	path = upstream/openocd
+	url = https://github.com/openocd-org/openocd.git
+	shallow = true
+[submodule "upstream/probe-rs"]
+	path = upstream/probe-rs
+	url = https://github.com/probe-rs/probe-rs.git
+	shallow = true
+[submodule "upstream/cortex-debug"]
+	path = upstream/cortex-debug
+	url = https://github.com/Marus/cortex-debug.git
 	shallow = true
 [submodule "upstream/zenoh"]
 	path = upstream/zenoh
 	url = https://github.com/eclipse-zenoh/zenoh.git
+	shallow = true
+[submodule "upstream/zenoh-plugin-ros2dds"]
+	path = upstream/zenoh-plugin-ros2dds
+	url = https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds.git
+	shallow = true
+[submodule "upstream/qemu"]
+	path = upstream/qemu
+	url = https://github.com/qemu/qemu.git
 	shallow = true
