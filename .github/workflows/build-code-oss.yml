@@ -55,6 +55,7 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm run gulp vscode-win32-x64-min
+          pnpm run gulp vscode-win32-x64-inno-updater
           pnpm run gulp vscode-win32-x64-user-setup
 
       - name: Publish Genuine Code-OSS AeroStudio .exe to GitHub Release
