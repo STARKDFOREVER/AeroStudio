@@ -1,0 +1,24 @@
+[submodule "upstream/vscode"]
+	path = upstream/vscode
+	url = https://github.com/microsoft/vscode.git
+	shallow = true
+[submodule "upstream/PX4-Autopilot"]
+	path = upstream/PX4-Autopilot
+	url = https://github.com/PX4/PX4-Autopilot.git
+	shallow = true
+[submodule "upstream/ardupilot"]
+	path = upstream/ardupilot
+	url = https://github.com/ArduPilot/ardupilot.git
+	shallow = true
+[submodule "upstream/qgroundcontrol"]
+	path = upstream/qgroundcontrol
+	url = https://github.com/mavlink/qgroundcontrol.git
+	shallow = true
+[submodule "upstream/kicad"]
+	path = upstream/kicad
+	url = https://github.com/KiCad/kicad-source-mirror.git
+	shallow = true
+[submodule "upstream/zenoh"]
+	path = upstream/zenoh
+	url = https://github.com/eclipse-zenoh/zenoh.git
+	shallow = true

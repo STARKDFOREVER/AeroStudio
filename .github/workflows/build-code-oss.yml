@@ -1,0 +1,53 @@
+name: Build Genuine Code-OSS AeroStudio (from microsoft/vscode)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "code-oss-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-win64-code-oss:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Clone Official microsoft/vscode (Code - OSS)
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/microsoft/vscode.git upstream/vscode
+      - name: Apply AeroStudio Branding, Open VSX Gallery, Blue-Ribbon A Icon & Built-in Extension
+        shell: bash
+        run: |
+          cp vscode-fork/product.aerostudio.json upstream/vscode/product.json
+          cp desktop-ide/assets/icon.ico upstream/vscode/resources/win32/code.ico
+          cp desktop-ide/assets/icon.png upstream/vscode/resources/linux/code.png
+          rm -rf upstream/vscode/extensions/aerostudio-workbench
+          cp -r vscode-fork/extensions/aerostudio-workbench upstream/vscode/extensions/aerostudio-workbench
+      - name: Compile Genuine Code-OSS & Package Windows User Setup (.exe)
+        working-directory: upstream/vscode
+        env:
+          NODE_OPTIONS: "--max-old-space-size=8192"
+        run: |
+          npm ci
+          npm run gulp vscode-win32-x64-min
+          npm run gulp vscode-win32-x64-user-setup
+      - name: Publish Genuine Code-OSS AeroStudio .exe to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: AeroStudio (Genuine Code - OSS) ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            upstream/vscode/.build/win32-x64/user-setup/VSCodeSetup.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
