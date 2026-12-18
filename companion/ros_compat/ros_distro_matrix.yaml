@@ -1,0 +1,51 @@
+# AeroForge FC Suite v5.0 — ROS 1 & ROS 2 Multi-Distro Compatibility Matrix
+# Solves Ubuntu 24.04 / ROS 1 Noetic EOL coexistence via Container/VM + Zenoh Bridge.
+
+distros:
+  ros1_melodic:
+    generation: ROS1
+    ubuntu: "18.04 Bionic"
+    fc_bridge: "MAVROS v1 (MAVLink UDP/UART)"
+    bag_format: ".bag (rosbag)"
+    cross_bridge: "zenoh-bridge-ros1 -> Zenoh Router :7447"
+    typical_use: "Legacy VINS-Mono / LIO-SAM / Jetson TX2"
+
+  ros1_noetic:
+    generation: ROS1
+    ubuntu: "20.04 Focal (EOL May 2025)"
+    fc_bridge: "MAVROS v1 / rosserial"
+    bag_format: ".bag (rosbag)"
+    cross_bridge: "zenoh-bridge-ros1 or ros1_bridge (with Foxy/Galactic)"
+    typical_use: "Industrial ROS 1 SLAM / EGO-Planner / Legacy Fleets"
+
+  ros2_foxy:
+    generation: ROS2
+    ubuntu: "20.04 Focal"
+    fc_bridge: "Fast-RTPS / MAVROS2"
+    bag_format: "rosbag2 (SQLite3 / MCAP)"
+    cross_bridge: "Native ros1_bridge with Noetic or Zenoh"
+    typical_use: "Legacy ROS 2 Jetson Xavier NX"
+
+  ros2_humble:
+    generation: ROS2
+    ubuntu: "22.04 Jammy LTS"
+    fc_bridge: "PX4 uXRCE-DDS / ArduPilot Native DDS / MAVROS2"
+    bag_format: "MCAP (Foxglove Native)"
+    cross_bridge: "zenoh-bridge-ros2dds <-> zenoh-bridge-ros1"
+    typical_use: "Production Enterprise UAVs & JetPack 6 (Orin)"
+
+  ros2_jazzy:
+    generation: ROS2
+    ubuntu: "24.04 Noble LTS"
+    fc_bridge: "PX4 uXRCE-DDS / rmw_zenoh_cpp / ArduPilot DDS"
+    bag_format: "MCAP (Default)"
+    cross_bridge: "zenoh-bridge-ros2dds <-> containerized ROS1 Noetic"
+    typical_use: "Next-Gen Autonomous Drones & Gazebo Harmonic"
+
+  ros2_kilted:
+    generation: ROS2
+    ubuntu: "24.04 Noble"
+    fc_bridge: "rmw_zenoh_cpp / uXRCE-DDS"
+    bag_format: "MCAP"
+    cross_bridge: "Native Zenoh Router Mesh"
+    typical_use: "Cutting-Edge Research & Multi-Drone Swarms"

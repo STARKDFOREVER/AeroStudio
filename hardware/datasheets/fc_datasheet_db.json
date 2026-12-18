@@ -1,0 +1,80 @@
+[
+  {
+    "part": "STM32H743VI",
+    "type": "MCU",
+    "pkg": "LQFP-100 / TFBGA-100",
+    "vcc": "1.62V - 3.6V",
+    "key_specs": "Cortex-M7 480MHz (Rev V VOS0), 2MB Flash, 1MB RAM (512KB AXI + 288KB SRAM1-3 + 128KB DTCM), 2x FDCAN, 6x SPI, 8x UART",
+    "registers": [
+      "RCC_PLLCKSELR (0x58024428): PLL1 source/divM",
+      "TIM1_BDTR (0x40010044): MOE DShot output enable",
+      "DMA1_SxCR (0x40020010): Stream priority & peripheral-to-mem"
+    ],
+    "errata": "Rev Y capped at 400MHz; use Rev V with PWR_CR3_LDOEN + SYSCFG_PWRCR_ODEN for 480MHz. Place DMA buffers in non-cacheable D2 SRAM or clean D-Cache."
+  },
+  {
+    "part": "ICM-45686",
+    "type": "IMU",
+    "pkg": "LGA-14 (2.5x3.0mm)",
+    "vcc": "1.71V - 3.6V",
+    "key_specs": "BalancedGyro +/-4000 dps, +/-32g Accel, 6.4kHz ODR, SPI up to 24MHz, Ultra-low noise 3.8 mdps/rtHz",
+    "registers": [
+      "WHO_AM_I (0x72) = 0xE9",
+      "PWR_MGMT0 (0x10): GYRO_MODE=LN, ACCEL_MODE=LN",
+      "GYRO_CONFIG0 (0x1C): FS=2000dps, ODR=4kHz"
+    ],
+    "errata": "Wait >= 30ms after enabling gyro LN mode before sampling. Route SPI lines away from 5V Buck SW node."
+  },
+  {
+    "part": "ICM-42688-P",
+    "type": "IMU",
+    "pkg": "LGA-14 (2.5x3.0mm)",
+    "vcc": "1.71V - 3.6V",
+    "key_specs": "6-Axis +/-2000 dps, +/-16g, up to 32kHz ODR, External 32.768kHz CLKIN support for ultra-low clock drift",
+    "registers": [
+      "WHO_AM_I (0x75) = 0x47",
+      "PWR_MGMT0 (0x4E): 0x0F (LN Gyro+Accel)",
+      "INTF_CONFIG1 (0x4D): Enable RTC_MODE for external 32kHz clock"
+    ],
+    "errata": "Feed external 32.768kHz clock to Pin 9 (CLKIN) to eliminate +/-1% internal RC oscillator drift and notch-filter frequency error."
+  },
+  {
+    "part": "BMI088",
+    "type": "IMU",
+    "pkg": "LGA-16 (3.0x4.5mm)",
+    "vcc": "2.4V - 3.6V",
+    "key_specs": "Industrial vibration-robust IMU, +/-24g Accel, +/-2000 dps Gyro, independent CSB1 (Accel) & CSB2 (Gyro)",
+    "registers": [
+      "ACC_CHIP_ID (0x00) = 0x1E (dummy byte on SPI!)",
+      "GYRO_CHIP_ID (0x00) = 0x0F",
+      "ACC_PWR_CTRL (0x7D) = 0x04"
+    ],
+    "errata": "SPI read on BMI088 Accelerometer requires discarding 1 dummy byte after address; Gyro does NOT have a dummy byte."
+  },
+  {
+    "part": "PNI RM3100",
+    "type": "MAG",
+    "pkg": "3x Sen-XY/Z Coils + MagI2C",
+    "vcc": "2.0V - 3.6V",
+    "key_specs": "Magneto-inductive 3-axis compass, zero hysteresis, 13nT resolution, 400Hz+ SPI/I2C",
+    "registers": [
+      "REVID (0x36) = 0x22",
+      "CMM (0x01) = 0x79 (Continuous 3-axis)",
+      "CCX/CCY/CCZ (0x04..0x09): Default Cycle Count 200"
+    ],
+    "errata": "Mount >= 5cm away from 6S high-current PDB busbars; Cycle Count 200 gives ~37Hz/axis high-SNR, CC=100 gives ~75Hz."
+  },
+  {
+    "part": "u-blox ZED-F9P",
+    "type": "GNSS",
+    "pkg": "LGA-54 (17x22mm)",
+    "vcc": "2.7V - 3.6V",
+    "key_specs": "Multi-band L1/L2/L5 RTK GNSS, 0.01m + 1ppm CEP, 20Hz NAV-PVT, RTCM3 Moving-Baseline Heading",
+    "registers": [
+      "UBX-NAV-PVT (0x01 0x07): 3D Pos/Vel/Time",
+      "UBX-NAV-RELPOSNED (0x01 0x3C): Dual-antenna yaw",
+      "CFG-RATE-MEAS (0x30210001): 50ms (20Hz)"
+    ],
+    "errata": "Set UART1 baudrate to 460800 bps and disable NMEA messages to prevent buffer overflow at 20Hz RTK."
+  }
+]

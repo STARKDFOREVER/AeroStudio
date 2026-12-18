@@ -1,0 +1,11 @@
+[
+  { "key": "ctrl+p",       "command": "workbench.action.quickOpen" },
+  { "key": "ctrl+shift+p", "command": "workbench.action.showCommands" },
+  { "key": "ctrl+shift+b", "command": "workbench.action.tasks.build" },
+  { "key": "f5",           "command": "workbench.action.debug.start" },
+  { "key": "ctrl+b",       "command": "workbench.action.toggleSidebarVisibility" },
+  { "key": "ctrl+`",       "command": "workbench.action.terminal.toggleTerminal" },
+  { "key": "ctrl+,",       "command": "workbench.action.openSettings" },
+  { "key": "alt+z",        "command": "editor.action.toggleWordWrap" },
+  { "key": "ctrl+shift+r", "command": "aerostudio.remote.openMenu" }
+]

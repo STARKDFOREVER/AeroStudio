@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-18",
+  "base_ide": "microsoft/vscode",
+  "repositories": {
+    "microsoft/vscode": {
+      "url": "https://github.com/microsoft/vscode.git",
+      "commit": "6d3ae8e3a56a40c8c92e8cb687384e03f347f8d4"
+    },
+    "PX4/PX4-Autopilot": {
+      "url": "https://github.com/PX4/PX4-Autopilot.git",
+      "commit": "53d41609cf716a0691a9558d38028e4496bc5686"
+    },
+    "ArduPilot/ardupilot": {
+      "url": "https://github.com/ArduPilot/ardupilot.git",
+      "commit": "bfac850b0cc1cf646261e849b86f3915bc631d5f"
+    },
+    "mavlink/qgroundcontrol": {
+      "url": "https://github.com/mavlink/qgroundcontrol.git",
+      "commit": "320af94ddf2159f3ad7147385c1a799783c1e73a"
+    },
+    "KiCad/kicad-source-mirror": {
+      "url": "https://github.com/KiCad/kicad-source-mirror.git",
+      "commit": "57c10c0b43c24c84ede1d1258a4097f7511f9552"
+    },
+    "eclipse-zenoh/zenoh": {
+      "url": "https://github.com/eclipse-zenoh/zenoh.git",
+      "commit": "ad7fd91dfb795b149d9a58c90f3be6a361c001e9"
+    }
+  }
+}

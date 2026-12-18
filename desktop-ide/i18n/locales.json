@@ -1,0 +1,29 @@
+{
+  "supported_display_languages": [
+    "zh-CN",
+    "en",
+    "zh-TW",
+    "ja",
+    "de"
+  ],
+  "supported_programming_languages": [
+    "cpp",
+    "c",
+    "rust",
+    "python",
+    "typescript",
+    "lua",
+    "cmake",
+    "yaml",
+    "json",
+    "shell",
+    "xml",
+    "markdown"
+  ],
+  "default_locale": "zh-CN",
+  "shortcuts": {
+    "configureDisplayLanguage": "Ctrl+Shift+L",
+    "selectLanguageMode": "Ctrl+K M",
+    "selectColorTheme": "Ctrl+K Ctrl+T"
+  }
+}

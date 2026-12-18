@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "STM32H743 SWD Debug (OpenOCD / ST-Link V3)",
+      "cwd": "${workspaceFolder}",
+      "executable": "./build/aeroforge_stm32h743.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "servertype": "openocd",
+      "device": "STM32H743VI",
+      "configFiles": ["interface/stlink.cfg", "target/stm32h7x.cfg"],
+      "svdFile": "boards/stm32h743/STM32H743.svd",
+      "runToEntryPoint": "main",
+      "rttConfig": { "enabled": true, "address": "auto", "decoders": [{ "port": 0, "type": "console" }] }
+    },
+    {
+      "name": "AeroForge SITL 6-DoF Debug (GDB)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/aeroforge_cli",
+      "args": ["--mode", "benchmark"],
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb"
+    }
+  ]
+}

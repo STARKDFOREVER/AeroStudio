@@ -1,0 +1,14 @@
+# AeroStudio v11.0 — Remote SSH Targets (Companion Computers & SITL Build Farms)
+Host jetson-orin-nx
+    HostName 192.168.55.1
+    User nvidia
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+    ForwardAgent yes
+    LocalForward 8765 127.0.0.1:8765
+
+Host rpi5-companion
+    HostName 192.168.1.42
+    User pi
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519

@@ -1,0 +1,41 @@
+# AeroForge v9.0 — Multi-Model AI Agent Provider Registry
+# Supports Cloud APIs, Domestic Open-Weights, and Air-Gapped Local Ollama / vLLM.
+default_model: "gemini-2.5-pro"
+
+providers:
+  - id: "gemini-2.5-pro"
+    provider: "google"
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+    context_window: 1000000
+    supports_mcp_tools: true
+
+  - id: "claude-3.7-sonnet"
+    provider: "anthropic"
+    base_url: "https://api.anthropic.com/v1"
+    context_window: 200000
+    supports_mcp_tools: true
+
+  - id: "gpt-4.1"
+    provider: "openai"
+    base_url: "https://api.openai.com/v1"
+    context_window: 128000
+    supports_mcp_tools: true
+
+  - id: "deepseek-r1"
+    provider: "openai-compatible"
+    base_url: "https://api.deepseek.com/v1"
+    context_window: 128000
+    supports_mcp_tools: true
+
+  - id: "qwen3-coder-32b"
+    provider: "openai-compatible"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    context_window: 128000
+    supports_mcp_tools: true
+
+  - id: "ollama-local-qwen2.5-coder"
+    provider: "ollama-local"
+    base_url: "http://127.0.0.1:11434/v1"
+    context_window: 32768
+    air_gapped_privacy: true
+    supports_mcp_tools: true

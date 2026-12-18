@@ -1,0 +1,28 @@
+* AeroForge FC Suite v7.0 — 6S LiPo (22.2V) -> 5V/3A Buck + 3.3V IMU Ultra-Low-Noise LDO
+* Compatible with LTspice XVII/24 & ngspice
+.param L_BUCK=10u C_OUT=47u R_ESR=0.025 F_SW=500k
+
+* 6S LiPo Battery + 38V ESC Regenerative Surge Source (optional fault test)
+V_BAT vbat 0 DC 22.2
+R_WIRE vbat v_in 0.03
+C_IN v_in 0 22u IC=22.2
+
+* Averaged Buck Stage (5V nominal, 500kHz ripple injection)
+B_SW v_sw 0 V = 5.0 + 0.18*sin(2*3.1415926*F_SW*time)
+L1 v_sw v_5v_raw {L_BUCK} Rser=0.04
+R_ESR1 v_5v_raw v_5v_cap {R_ESR}
+C_OUT1 v_5v_cap 0 {C_OUT} IC=5.0
+
+* Dynamic Load Step (0.5A -> 3.0A at t=0.5ms)
+I_LOAD5V v_5v_raw 0 PULSE(0.5 3.0 0.5m 5u 5u 1.0m 3.0m)
+
+* 3.3V IMU LDO Stage (High PSRR RC/LDO model for ICM-42688-P)
+R_LDO v_5v_raw v_3v3 1.2
+C_LDO v_3v3 0 22u IC=3.3
+I_IMU v_3v3 0 DC 0.18
+
+* LTspice / ngspice Directives (uncomment desired analysis)
+.tran 0 2.5m 0 1u
+* .ac dec 25 10 10Meg
+* .step param C_OUT list 22u 47u 100u
+.end

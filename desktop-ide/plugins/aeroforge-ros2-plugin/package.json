@@ -1,0 +1,21 @@
+{
+  "name": "aeroforge-ros2-plugin",
+  "displayName": "AeroForge ROS 2 Support (Foxy / Humble / Jazzy / Kilted)",
+  "description": "Optional plugin enabling ROS 2 uXRCE-DDS, ArduPilot Native DDS, rmw_zenoh_cpp, colcon builds, and MCAP logs.",
+  "version": "2.4.0",
+  "publisher": "aeroforge",
+  "engines": { "vscode": "^1.90.0" },
+  "contributes": {
+    "commands": [
+      { "command": "aeroforge.ros2.startAgent", "title": "ROS 2: Start MicroXRCEAgent / Zenoh Router" },
+      { "command": "aeroforge.ros2.listTopics", "title": "ROS 2: ros2 topic list" }
+    ],
+    "configuration": {
+      "title": "AeroForge ROS 2",
+      "properties": {
+        "aeroforge.ros2.distro": { "type": "string", "enum": ["foxy", "humble", "iron", "jazzy", "kilted"], "default": "jazzy" },
+        "aeroforge.ros2.rmw": { "type": "string", "enum": ["rmw_fastrtps_cpp", "rmw_cyclonedds_cpp", "rmw_zenoh_cpp"], "default": "rmw_zenoh_cpp" }
+      }
+    }
+  }
+}

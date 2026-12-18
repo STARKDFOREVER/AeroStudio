@@ -1,0 +1,41 @@
+name: Build & Publish AeroStudio Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & Test C++20 Flight Controller SDK
+        run: make test
+      - name: Self-Test MCP AI Agent & SPICE Engine
+        run: python3 agent/mcp_fc_server.py --self-test
+
+  package-desktop:
+    needs: verify-sdk
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Desktop IDE Dependencies
+        working-directory: desktop-ide
+        run: npm ci || npm install
+      - name: Build & Package AeroStudio Installer
+        working-directory: desktop-ide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --config electron-builder.yml --publish always

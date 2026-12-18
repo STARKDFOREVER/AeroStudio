@@ -1,0 +1,16 @@
+{
+  "name": "@aeroforge/theia-ext",
+  "version": "6.0.0",
+  "main": "lib/browser/aeroforge-frontend-module.js",
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/aeroforge-frontend-module"
+    }
+  ],
+  "dependencies": {
+    "@theia/core": "^1.56.0"
+  },
+  "scripts": {
+    "compile": "tsc"
+  }
+}

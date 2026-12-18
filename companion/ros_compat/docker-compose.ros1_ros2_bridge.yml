@@ -1,0 +1,32 @@
+# AeroForge v5.0: Co-run ROS 1 Noetic + ROS 2 Jazzy seamlessly via Eclipse Zenoh
+# Avoids Ubuntu 24.04 / ros1_bridge native build incompatibility.
+version: "3.9"
+
+services:
+  zenoh-router:
+    image: eclipse/zenoh:latest
+    container_name: aeroforge-zenoh-router
+    network_mode: host
+    restart: unless-stopped
+
+  ros1-noetic-companion:
+    image: ros:noetic-ros-base
+    container_name: aeroforge-ros1-noetic
+    network_mode: host
+    environment:
+      - ROS_MASTER_URI=http://127.0.0.1:11311
+    command: >
+      bash -c "roscore & sleep 2 &&
+      echo '[AeroForge] ROS 1 Noetic active. Connect zenoh-bridge-ros1 to tcp/127.0.0.1:7447' &&
+      tail -f /dev/null"
+
+  ros2-jazzy-companion:
+    image: ros:jazzy-ros-base
+    container_name: aeroforge-ros2-jazzy
+    network_mode: host
+    environment:
+      - ROS_DOMAIN_ID=0
+      - RMW_IMPLEMENTATION=rmw_zenoh_cpp
+    command: >
+      bash -c "echo '[AeroForge] ROS 2 Jazzy active (uXRCE-DDS :8888 / Zenoh :7447)' &&
+      tail -f /dev/null"

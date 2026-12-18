@@ -1,0 +1,21 @@
+{
+  "name": "aeroforge-ros1-plugin",
+  "displayName": "AeroForge ROS 1 Support (Melodic / Noetic)",
+  "description": "Optional plugin enabling ROS 1 roscore, MAVROS v1, catkin workspace tools, and .bag replay inside Companion VM.",
+  "version": "1.2.0",
+  "publisher": "aeroforge",
+  "engines": { "vscode": "^1.90.0" },
+  "contributes": {
+    "commands": [
+      { "command": "aeroforge.ros1.startRoscore", "title": "ROS 1: Start roscore & MAVROS v1" },
+      { "command": "aeroforge.ros1.listTopics", "title": "ROS 1: rostopic list" }
+    ],
+    "configuration": {
+      "title": "AeroForge ROS 1",
+      "properties": {
+        "aeroforge.ros1.distro": { "type": "string", "enum": ["melodic", "noetic"], "default": "noetic" },
+        "aeroforge.ros1.masterUri": { "type": "string", "default": "http://127.0.0.1:11311" }
+      }
+    }
+  }
+}

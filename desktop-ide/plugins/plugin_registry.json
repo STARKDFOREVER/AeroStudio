@@ -1,0 +1,224 @@
+{
+  "registry": "https://open-vsx.org",
+  "aeroforge_api_version": "9.0.0",
+  "plugins": [
+    {
+      "id": "ros1-plugin",
+      "cat": "ros",
+      "name": "ROS 1 Plugin (Melodic/Noetic)",
+      "ver": "1.2.0",
+      "deps": []
+    },
+    {
+      "id": "ros2-plugin",
+      "cat": "ros",
+      "name": "ROS 2 Plugin (Humble/Jazzy/Kilted)",
+      "ver": "2.4.0",
+      "deps": []
+    },
+    {
+      "id": "ros-bridge",
+      "cat": "ros",
+      "name": "ROS 1 <-> ROS 2 Zenoh Bridge",
+      "ver": "1.0.0",
+      "deps": [
+        "ros1-plugin",
+        "ros2-plugin"
+      ]
+    },
+    {
+      "id": "mavsdk-plugin",
+      "cat": "ros",
+      "name": "MAVSDK C++/Python/Rust Offboard",
+      "ver": "2.1.0",
+      "deps": []
+    },
+    {
+      "id": "px4-devkit",
+      "cat": "fc",
+      "name": "PX4 Autopilot DevKit (NuttX/uORB)",
+      "ver": "2.4.0",
+      "deps": []
+    },
+    {
+      "id": "ardupilot",
+      "cat": "fc",
+      "name": "ArduPilot ChibiOS & Lua Scripting",
+      "ver": "1.9.2",
+      "deps": []
+    },
+    {
+      "id": "betaflight-rpm",
+      "cat": "fc",
+      "name": "Betaflight 4.5+ BDShot/RPM Filter",
+      "ver": "4.5.2",
+      "deps": []
+    },
+    {
+      "id": "inav-fixedwing",
+      "cat": "fc",
+      "name": "INAV Fixed-Wing & VTOL Navigator",
+      "ver": "7.1.0",
+      "deps": []
+    },
+    {
+      "id": "fmt-rtthread",
+      "cat": "fc",
+      "name": "FMT-Firmware (RT-Thread + MBD)",
+      "ver": "1.4.0",
+      "deps": []
+    },
+    {
+      "id": "zephyr-west",
+      "cat": "fc",
+      "name": "Zephyr West & Devicetree Tools",
+      "ver": "1.5.0",
+      "deps": []
+    },
+    {
+      "id": "rust-embassy",
+      "cat": "fc",
+      "name": "Embedded Rust (Embassy/RTIC)",
+      "ver": "0.9.0",
+      "deps": []
+    },
+    {
+      "id": "kicad-ipc",
+      "cat": "eda",
+      "name": "KiCad 9 IPC & BOM/CPL Sync",
+      "ver": "0.9.0",
+      "deps": []
+    },
+    {
+      "id": "ltspice-bridge",
+      "cat": "eda",
+      "name": "LTspice / ngspice Pro Bridge",
+      "ver": "1.3.0",
+      "deps": []
+    },
+    {
+      "id": "cortex-debug",
+      "cat": "eda",
+      "name": "STM32 Cortex-Debug (SWD/RTT)",
+      "ver": "1.12.1",
+      "deps": []
+    },
+    {
+      "id": "saleae-can",
+      "cat": "eda",
+      "name": "Logic Analyzer & DroneCAN Decoder",
+      "ver": "1.1.0",
+      "deps": []
+    },
+    {
+      "id": "gazebo-jsbsim",
+      "cat": "sim",
+      "name": "Gazebo Harmonic & JSBSim Lockstep",
+      "ver": "2.0.0",
+      "deps": []
+    },
+    {
+      "id": "isaac-pegasus",
+      "cat": "sim",
+      "name": "NVIDIA Isaac Sim + Pegasus VIO",
+      "ver": "1.6.0",
+      "deps": [
+        "ros2-plugin"
+      ]
+    },
+    {
+      "id": "foxglove-mcap",
+      "cat": "sim",
+      "name": "Foxglove MCAP & ULog 1kHz Viewer",
+      "ver": "3.1.0",
+      "deps": []
+    },
+    {
+      "id": "do178c-misra",
+      "cat": "qa",
+      "name": "DO-178C / MISRA-C++ Static Audit",
+      "ver": "1.0.5",
+      "deps": []
+    },
+    {
+      "id": "methodic-tune",
+      "cat": "qa",
+      "name": "Methodic PID/Notch Tuning Wizard",
+      "ver": "1.8.0",
+      "deps": []
+    },
+    {
+      "id": "datasheet-reader",
+      "cat": "eda",
+      "name": "MCU & Sensor Datasheet Reader",
+      "ver": "1.5.0",
+      "deps": []
+    },
+    {
+      "id": "svd-register-viewer",
+      "cat": "eda",
+      "name": "CMSIS-SVD Peripheral Register View",
+      "ver": "1.3.0",
+      "deps": [
+        "cortex-debug"
+      ]
+    },
+    {
+      "id": "am32-blheli-esc",
+      "cat": "fc",
+      "name": "AM32 / BLHeli_32 / Bluejay ESC",
+      "ver": "2.2.0",
+      "deps": []
+    },
+    {
+      "id": "elrs-configurator",
+      "cat": "ros",
+      "name": "ExpressLRS / CRSF RF Configurator",
+      "ver": "3.5.0",
+      "deps": []
+    },
+    {
+      "id": "dronecan-cyphal",
+      "cat": "ros",
+      "name": "DroneCAN & OpenCyphal GUI Tool",
+      "ver": "1.4.0",
+      "deps": []
+    },
+    {
+      "id": "mavlink-dialect-gen",
+      "cat": "ros",
+      "name": "MAVLink v2 XML Dialect Generator",
+      "ver": "1.1.0",
+      "deps": []
+    },
+    {
+      "id": "ekf2-magfit-replay",
+      "cat": "sim",
+      "name": "EKF2 Replay & MagFit Calibrator",
+      "ver": "2.0.0",
+      "deps": []
+    },
+    {
+      "id": "propulsion-ecalc",
+      "cat": "sim",
+      "name": "Propulsion & Endurance Calculator",
+      "ver": "1.2.0",
+      "deps": []
+    },
+    {
+      "id": "gitlens-param-blame",
+      "cat": "qa",
+      "name": "GitLens & FC Parameter Blame",
+      "ver": "1.6.0",
+      "deps": []
+    },
+    {
+      "id": "elf-memory-map",
+      "cat": "qa",
+      "name": "ELF/HEX Flash & RAM Memory Map",
+      "ver": "1.1.0",
+      "deps": []
+    }
+  ],
+  "aerostudio_api_version": "10.0.0"
+}

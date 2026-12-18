@@ -1,0 +1,27 @@
+(kicad_pcb (version 20240108) (generator "aeroforge-fc-studio-v8")
+  (general (thickness 1.6))
+  (layers
+    (0 "F.Cu" signal)
+    (1 "In1.Cu" power)
+    (2 "In2.Cu" power)
+    (31 "B.Cu" signal)
+    (44 "Edge.Cuts" user)
+  )
+  (setup
+    (stackup
+      (layer "F.Cu" (type "copper") (thickness 0.035))
+      (layer "dielectric 1" (type "prepreg") (thickness 0.21) (epsilon_r 4.2))
+      (layer "In1.Cu" (type "copper") (thickness 0.035))
+      (layer "dielectric 2" (type "core") (thickness 1.065) (epsilon_r 4.4))
+      (layer "In2.Cu" (type "copper") (thickness 0.035))
+      (layer "dielectric 3" (type "prepreg") (thickness 0.21) (epsilon_r 4.2))
+      (layer "B.Cu" (type "copper") (thickness 0.035))
+    )
+  )
+  (gr_rect (start 0 0) (end 36 36) (layer "Edge.Cuts") (width 0.15))
+  ;; 30.5 x 30.5 mm Standard FC M3 Mounting Holes
+  (footprint "MountingHole:MountingHole_3.2mm_M3" (layer "F.Cu") (at 2.75 2.75))
+  (footprint "MountingHole:MountingHole_3.2mm_M3" (layer "F.Cu") (at 33.25 2.75))
+  (footprint "MountingHole:MountingHole_3.2mm_M3" (layer "F.Cu") (at 2.75 33.25))
+  (footprint "MountingHole:MountingHole_3.2mm_M3" (layer "F.Cu") (at 33.25 33.25))
+)

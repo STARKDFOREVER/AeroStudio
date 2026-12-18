@@ -1,0 +1,14 @@
+{
+  "name": "aeroforge-ros-bridge-plugin",
+  "displayName": "AeroForge ROS 1 <-> ROS 2 Zenoh Interop Bridge",
+  "description": "Optional bridge plugin connecting ROS 1 (Melodic/Noetic) and ROS 2 (Humble/Jazzy/Kilted) via Eclipse Zenoh Router.",
+  "version": "1.0.0",
+  "publisher": "aeroforge",
+  "engines": { "vscode": "^1.90.0" },
+  "extensionDependencies": ["aeroforge.aeroforge-ros1-plugin", "aeroforge.aeroforge-ros2-plugin"],
+  "contributes": {
+    "commands": [
+      { "command": "aeroforge.rosBridge.startZenoh", "title": "ROS Bridge: Launch Zenoh ROS1<->ROS2 Router (:7447)" }
+    ]
+  }
+}

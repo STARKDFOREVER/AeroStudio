@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "project": "AeroStudio",
+  "update_channel": "official-manufacturer-direct",
+  "chips": [
+    {
+      "id": "stm32h743-ds",
+      "part": "STM32H743VI",
+      "vendor": "STMicroelectronics",
+      "category": "MCU",
+      "doc_type": "Datasheet",
+      "revision": "DS12110 (Official Latest)",
+      "official_url": "https://www.st.com/resource/en/datasheet/stm32h743bi.pdf",
+      "product_page": "https://www.st.com/en/microcontrollers-microprocessors/stm32h743vi.html",
+      "auto_update": true
+    },
+    {
+      "id": "stm32h743-rm0433",
+      "part": "STM32H743/753 RM0433",
+      "vendor": "STMicroelectronics",
+      "category": "MCU",
+      "doc_type": "Reference Manual",
+      "revision": "RM0433 Rev 9 (Oct 2026)",
+      "official_url": "https://www.st.com/resource/en/reference_manual/rm0433-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+      "product_page": "https://www.st.com/en/microcontrollers-microprocessors/stm32h743vi.html",
+      "auto_update": true
+    },
+    {
+      "id": "stm32f405-ds",
+      "part": "STM32F405RG",
+      "vendor": "STMicroelectronics",
+      "category": "MCU",
+      "doc_type": "Datasheet",
+      "revision": "DS8626 (Official Latest)",
+      "official_url": "https://www.st.com/resource/en/datasheet/dm00037051.pdf",
+      "product_page": "https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html",
+      "auto_update": true
+    },
+    {
+      "id": "stm32f722-ds",
+      "part": "STM32F722RE",
+      "vendor": "STMicroelectronics",
+      "category": "MCU",
+      "doc_type": "Datasheet",
+      "revision": "DS11853 (Nov 2026)",
+      "official_url": "https://www.st.com/resource/en/datasheet/stm32f722ic.pdf",
+      "product_page": "https://www.st.com/en/microcontrollers-microprocessors/stm32f722re.html",
+      "auto_update": true
+    },
+    {
+      "id": "stm32g474-ds",
+      "part": "STM32G474CE",
+      "vendor": "STMicroelectronics",
+      "category": "MCU",
+      "doc_type": "Datasheet",
+      "revision": "DS12288 (Official Latest)",
+      "official_url": "https://www.st.com/resource/en/datasheet/stm32g474cb.pdf",
+      "product_page": "https://www.st.com/en/microcontrollers-microprocessors/stm32g4-series/documentation.html",
+      "auto_update": true
+    },
+    {
+      "id": "esp32s3-ds",
+      "part": "ESP32-S3",
+      "vendor": "Espressif",
+      "category": "MCU",
+      "doc_type": "Datasheet",
+      "revision": "v2.2 (Official Latest)",
+      "official_url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+      "product_page": "https://www.espressif.com/en/products/socs/esp32-s3",
+      "auto_update": true
+    },
+    {
+      "id": "rp2350-ds",
+      "part": "RP2350",
+      "vendor": "Raspberry Pi",
+      "category": "MCU",
+      "doc_type": "Datasheet",
+      "revision": "RP-008373-DS (Nov 2026)",
+      "official_url": "https://pip.raspberrypi.com/documents/RP-008373-DS-rp2350-datasheet.pdf",
+      "product_page": "https://www.raspberrypi.com/products/rp2350/",
+      "auto_update": true
+    },
+    {
+      "id": "icm42688p-ds",
+      "part": "ICM-42688-P",
+      "vendor": "TDK InvenSense",
+      "category": "IMU",
+      "doc_type": "Datasheet",
+      "revision": "DS-000347 v1.6",
+      "official_url": "https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf",
+      "product_page": "https://invensense.tdk.com/products/motion-tracking/6-axis/icm-42688-p/",
+      "auto_update": true
+    },
+    {
+      "id": "bmi088-ds",
+      "part": "BMI088",
+      "vendor": "Bosch Sensortec",
+      "category": "IMU",
+      "doc_type": "Datasheet",
+      "revision": "BST-BMI088-DS001",
+      "official_url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf",
+      "product_page": "https://www.bosch-sensortec.com/products/motion-sensors/imus/bmi088/",
+      "auto_update": true
+    },
+    {
+      "id": "bmp390-ds",
+      "part": "BMP390",
+      "vendor": "Bosch Sensortec",
+      "category": "Baro",
+      "doc_type": "Datasheet",
+      "revision": "BST-BMP390-DS002",
+      "official_url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp390-ds002.pdf",
+      "product_page": "https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp390/",
+      "auto_update": true
+    },
+    {
+      "id": "ms5611-ds",
+      "part": "MS5611-01BA03",
+      "vendor": "TE Connectivity",
+      "category": "Baro",
+      "doc_type": "Datasheet",
+      "revision": "Rev B3 (Official)",
+      "official_url": "https://www.te.com.cn/chn-zh/product-MS561101BA03-50.html",
+      "product_page": "https://www.te.com.cn/chn-zh/product-MS561101BA03-50.html",
+      "auto_update": true
+    },
+    {
+      "id": "zedf9p-ds",
+      "part": "u-blox ZED-F9P",
+      "vendor": "u-blox",
+      "category": "GNSS",
+      "doc_type": "Datasheet",
+      "revision": "UBX-21044850 R05",
+      "official_url": "https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf",
+      "product_page": "https://www.u-blox.com/en/product/zed-f9p-module",
+      "auto_update": true
+    }
+  ]
+}

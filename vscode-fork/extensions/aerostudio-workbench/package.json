@@ -1,0 +1,229 @@
+{
+  "name": "aerostudio-workbench",
+  "displayName": "AeroStudio Flight Controller Suite (Built-in)",
+  "description": "Native Code - OSS extension integrating STM32/ESP32/RP2350 Pinmux, LTspice Circuit Lab, KiCad 9 PCB, Gazebo/JSBSim Sim, Companion VM, Official Chip Datasheets, and Multi-LLM MCP Agent.",
+  "version": "1.8.0",
+  "publisher": "aerostudio",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Programming Languages",
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aerostudio-hardware",
+          "title": "AeroStudio Hardware & EDA",
+          "icon": "media/icon.png"
+        },
+        {
+          "id": "aerostudio-datasheets",
+          "title": "Official Chip Datasheets",
+          "icon": "$(book)"
+        },
+        {
+          "id": "aerostudio-ai",
+          "title": "AeroStudio MCP AI Agent",
+          "icon": "$(sparkle)"
+        }
+      ]
+    },
+    "views": {
+      "aerostudio-hardware": [
+        {
+          "id": "aerostudio.modulesTree",
+          "name": "Flight Controller Modules"
+        },
+        {
+          "type": "webview",
+          "id": "aerostudio.pinmuxView",
+          "name": "Pinmux & DMA Validator"
+        }
+      ],
+      "aerostudio-datasheets": [
+        {
+          "id": "aerostudio.datasheetsTree",
+          "name": "Official Manufacturer PDFs"
+        }
+      ],
+      "aerostudio-ai": [
+        {
+          "type": "webview",
+          "id": "aerostudio.aiChatView",
+          "name": "MCP Copilot Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aerostudio.openWorkbench",
+        "title": "AeroStudio: Open Full Integrated Workbench",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "aerostudio.openPinmux",
+        "title": "AeroStudio: Open Pinmux & DMA Validator"
+      },
+      {
+        "command": "aerostudio.openCircuitLab",
+        "title": "AeroStudio: Open LTspice / Multisim Circuit Lab"
+      },
+      {
+        "command": "aerostudio.openKiCadPcb",
+        "title": "AeroStudio: Open KiCad 9 PCB & BOM/CPL"
+      },
+      {
+        "command": "aerostudio.openSim3D",
+        "title": "AeroStudio: Open 3D URDF & Gazebo/JSBSim Sim"
+      },
+      {
+        "command": "aerostudio.openVmFleet",
+        "title": "AeroStudio: Open Companion Linux VM (QEMU/VMware)"
+      },
+      {
+        "command": "aerostudio.syncDatasheets",
+        "title": "AeroStudio: Sync Official Chip Datasheets",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "aerostudio.openDatasheetUrl",
+        "title": "AeroStudio: Open Official Datasheet PDF"
+      },
+      {
+        "command": "aerostudio.buildFirmware",
+        "title": "AeroStudio: Build C++20 / Rust Flight Firmware",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "aerostudio.flashSwd",
+        "title": "AeroStudio: Flash Target via SWD / OpenOCD",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "aerostudio.startMcpAgent",
+        "title": "AeroStudio: Start Local MCP AI Agent Server"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "aerostudio.syncDatasheets",
+          "when": "view == aerostudio.datasheetsTree",
+          "group": "navigation"
+        },
+        {
+          "command": "aerostudio.openWorkbench",
+          "when": "view == aerostudio.modulesTree",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AeroStudio Flight Controller",
+      "properties": {
+        "aerostudio.targetMcu": {
+          "type": "string",
+          "default": "STM32H743VI",
+          "enum": [
+            "STM32H743VI",
+            "STM32H753VI",
+            "STM32F405RG",
+            "STM32F722RE",
+            "STM32G474CE",
+            "ESP32-S3",
+            "RP2350"
+          ],
+          "description": "Default target flight controller MCU for Pinmux, build, and SWD flashing."
+        },
+        "aerostudio.rtos": {
+          "type": "string",
+          "default": "Apache NuttX",
+          "enum": [
+            "Apache NuttX",
+            "ChibiOS/RT",
+            "Zephyr RTOS",
+            "FreeRTOS",
+            "RT-Thread",
+            "Bare-Metal DMA-ISR",
+            "Rust Embassy/RTIC",
+            "PREEMPT_RT Linux"
+          ],
+          "description": "Target OS / RTOS abstraction layer."
+        },
+        "aerostudio.swdSpeedKhz": {
+          "type": "number",
+          "default": 4000,
+          "description": "SWD / OpenOCD adapter clock speed in kHz."
+        },
+        "aerostudio.datasheetAutoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically check official vendor ETag / Last-Modified headers for MCU & sensor datasheet updates."
+        }
+      }
+    },
+    "debuggers": [
+      {
+        "type": "aerostudio-swd",
+        "label": "AeroStudio SWD / OpenOCD (ST-Link / J-Link)",
+        "languages": [
+          "cpp",
+          "c",
+          "rust"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "executable",
+              "targetMcu"
+            ],
+            "properties": {
+              "executable": {
+                "type": "string",
+                "default": "${workspaceFolder}/build/aerostudio_fc.elf"
+              },
+              "targetMcu": {
+                "type": "string",
+                "default": "stm32h7x"
+              },
+              "interface": {
+                "type": "string",
+                "default": "stlink"
+              },
+              "swdSpeedKhz": {
+                "type": "number",
+                "default": 4000
+              }
+            }
+          }
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "aerostudio.openWorkbench",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a"
+      },
+      {
+        "command": "aerostudio.buildFirmware",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b"
+      },
+      {
+        "command": "aerostudio.syncDatasheets",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d"
+      }
+    ]
+  }
+}

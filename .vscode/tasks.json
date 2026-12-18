@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AeroForge: Build & Run All C++20 Tests",
+      "type": "shell",
+      "command": "make test",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "AeroForge: Run SPICE Bode & Filter Verification",
+      "type": "shell",
+      "command": "python3 hardware/eda/spice_analyzer.py",
+      "group": "test"
+    },
+    {
+      "label": "AeroForge: Boot Companion Linux VM (QEMU)",
+      "type": "shell",
+      "command": "./companion/vm/launch_companion_vm.sh ./images/aeroforge-dual-ros1-ros2-zenoh.qcow2 aarch64 4096 4"
+    }
+  ]
+}

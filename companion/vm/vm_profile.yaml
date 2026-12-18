@@ -1,0 +1,18 @@
+# AeroForge FC Suite v4.0 — Companion Computer Virtual Machine Profile
+vm:
+  name: aeroforge-companion-ros2
+  arch: aarch64                 # aarch64 (Jetson/RPi5) or x86_64
+  vcpus: 4
+  memory_mb: 4096
+  image_path: "./images/ubuntu-24.04-ros2-jazzy-arm64.qcow2"
+  kernel_cmdline: "console=ttyAMA0 root=/dev/vda1 rw"
+network:
+  mode: user
+  hostfwd_ssh: 2222
+  hostfwd_foxglove_ws: 8765
+  hostfwd_xrce_dds_udp: 8888
+fc_bridge:
+  virtio_serial_dev: "/dev/ttyS0"
+  sitl_mavlink_udp: "127.0.0.1:14540"
+  sitl_xrce_dds_udp: "127.0.0.1:8888"
+  timesync_protocol: "MAVLINK_TIMESYNC_PTP"

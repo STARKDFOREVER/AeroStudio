@@ -1,0 +1,12 @@
+{
+  "workbench.colorTheme": "AeroStudio Dark+",
+  "editor.fontSize": 12,
+  "editor.tabSize": 4,
+  "editor.wordWrap": "off",
+  "editor.formatOnSave": true,
+  "files.autoSave": "afterDelay",
+  "aerostudio.buildSystem": "make",
+  "aerostudio.swdSpeedKhz": 4000,
+  "aerostudio.remote.defaultTarget": "wsl:Ubuntu-24.04",
+  "vsx-registry.registryUrl": "https://open-vsx.org"
+}

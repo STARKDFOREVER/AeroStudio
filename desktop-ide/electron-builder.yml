@@ -1,0 +1,45 @@
+appId: com.aerostudio.ide
+productName: AeroStudio
+copyright: Copyright © 2026 AeroStudio Contributors
+directories:
+  output: dist
+  buildResources: assets
+files:
+  - "electron-app/**/*"
+  - "web/**/*"
+  - "plugins/**/*"
+  - "../datasheets/registry.json"
+  - "../tools/datasheet_updater.py"
+  - "../agent/mcp_fc_server.py"
+extraResources:
+  - from: "assets"
+    to: "assets"
+win:
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+mac:
+  icon: assets/icon.png
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+linux:
+  icon: assets/icon.png
+  category: Development
+  target:
+    - AppImage
+    - deb
+publish:
+  provider: github
+  releaseType: release

@@ -1,0 +1,15 @@
+{
+  "name": "AeroStudio Full-Stack UAV DevContainer (Ubuntu 24.04 + C++20 + ROS 2 Jazzy)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {},
+    "ghcr.io/devcontainers/features/rust:1": {}
+  },
+  "runArgs": ["--privileged", "--network=host"],
+  "postCreateCommand": "make test && python3 agent/mcp_fc_server.py --self-test",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools", "marus25.cortex-debug", "ms-iot.vscode-ros"]
+    }
+  }
+}

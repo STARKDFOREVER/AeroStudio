@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "name": "aerostudio-theia-desktop-ide",
+  "version": "6.0.0",
+  "description": "AeroStudio Flight Controller Desktop IDE powered by Eclipse Theia + Vue 3 Webviews + Open VSX + Pluggable ROS 1/ROS 2",
+  "workspaces": [
+    "aeroforge-theia-ext",
+    "electron-app",
+    "webview-vue"
+  ],
+  "scripts": {
+    "build:vue": "npm --workspace=webview-vue run build",
+    "build:ext": "npm --workspace=aeroforge-theia-ext run compile",
+    "build:electron": "npm --workspace=electron-app run build",
+    "build": "npm run build:vue && npm run build:ext && npm run build:electron",
+    "start": "npm --workspace=electron-app run start"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
