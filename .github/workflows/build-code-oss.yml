@@ -15,16 +15,30 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+
+      - name: Enable Git Long Paths & Clone Official microsoft/vscode (Code - OSS)
+        shell: bash
+        run: |
+          git config --global core.longpaths true
+          git clone --depth 1 https://github.com/microsoft/vscode.git upstream/vscode
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: upstream/vscode/.nvmrc
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Clone Official microsoft/vscode (Code - OSS)
+
+      - name: Enable Corepack (pnpm)
+        working-directory: upstream/vscode
         shell: bash
         run: |
-          git clone --depth 1 https://github.com/microsoft/vscode.git upstream/vscode
+          corepack enable
+          corepack prepare --activate
+          node -v
+          pnpm -v
+
       - name: Apply AeroStudio Branding, Open VSX Gallery, Blue-Ribbon A Icon & Built-in Extension
         shell: bash
         run: |
@@ -33,14 +47,16 @@ jobs:
           cp desktop-ide/assets/icon.png upstream/vscode/resources/linux/code.png
           rm -rf upstream/vscode/extensions/aerostudio-workbench
           cp -r vscode-fork/extensions/aerostudio-workbench upstream/vscode/extensions/aerostudio-workbench
+
       - name: Compile Genuine Code-OSS & Package Windows User Setup (.exe)
         working-directory: upstream/vscode
         env:
           NODE_OPTIONS: "--max-old-space-size=8192"
         run: |
-          npm ci
-          npm run gulp vscode-win32-x64-min
-          npm run gulp vscode-win32-x64-user-setup
+          pnpm install --frozen-lockfile
+          pnpm run gulp vscode-win32-x64-min
+          pnpm run gulp vscode-win32-x64-user-setup
+
       - name: Publish Genuine Code-OSS AeroStudio .exe to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
@@ -48,6 +64,6 @@ jobs:
           name: AeroStudio (Genuine Code - OSS) ${{ github.ref_name }}
           body_path: RELEASE_NOTES.md
           files: |
-            upstream/vscode/.build/win32-x64/user-setup/VSCodeSetup.exe
+            upstream/vscode/.build/win32-x64/user-setup/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
