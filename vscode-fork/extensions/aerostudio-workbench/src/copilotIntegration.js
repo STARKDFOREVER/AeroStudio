@@ -78,12 +78,19 @@ function registerCopilotExtensions(context) {
     try {
       const participant = vscode.chat.createChatParticipant('aerostudio.assistant', async (request, _chatContext, stream, token) => {
         let domainData = '';
+        let userGoal = (request.prompt || '').trim();
+
         if (request.command === 'skill') {
-          const name = (request.prompt || '').trim();
-          const skill = name ? designSkillsManager.loadDesignSkill(context.extensionPath, name) : null;
-          domainData = skill
-            ? `已加载专业设计技能 [${skill.name}]：\n${skill.content}`
-            : '可用工程设计技能列表：\n```json\n' + JSON.stringify(designSkillsManager.listDesignSkills(context.extensionPath), null, 2) + '\n```';
+          const tokens = userGoal.split(/\s+/).filter(Boolean);
+          const skillName = tokens[0] || '';
+          const extraPrompt = tokens.slice(1).join(' ');
+          const skill = skillName ? designSkillsManager.loadDesignSkill(context.extensionPath, skillName) : null;
+          if (skill) {
+            domainData = `### 已加载专业工程设计技能：\`${skill.name}\`\n\n${skill.content}`;
+            userGoal = extraPrompt || `请依据 ${skill.name} 技能规范与当前 aerostudio.project.json 给出可执行的工程设计与调参方案。`;
+          } else {
+            domainData = '可用工程设计技能列表：\n```json\n' + JSON.stringify(designSkillsManager.listDesignSkills(context.extensionPath), null, 2) + '\n```';
+          }
         } else if (request.command === 'sync') {
           stream.progress('正在根据 aerostudio.project.json 同步跨模块硬件/固件/仿真文件...');
           domainData = '跨模块同步结果：\n```json\n' + JSON.stringify(await collabEngine.syncHwSwDesign(), null, 2) + '\n```';
@@ -95,7 +102,7 @@ function registerCopilotExtensions(context) {
           stream.progress('正在调用 kicad-cli 运行真实 PCB DRC...');
           domainData = 'KiCad CLI 真实 DRC 报告：\n```json\n' + JSON.stringify(await kicadIntegration.runRealPcbDrc(), null, 2) + '\n```';
         } else if (request.command === 'datasheet') {
-          const q = (request.prompt || '').trim().toLowerCase();
+          const q = userGoal.toLowerCase();
           const chips = loadDatasheets(context.extensionPath).filter(c =>
             !q || c.part.toLowerCase().includes(q) || c.vendor.toLowerCase().includes(q)
           );
@@ -103,18 +110,24 @@ function registerCopilotExtensions(context) {
         }
 
         if (request.model && typeof request.model.sendRequest === 'function') {
-          const msgs = [
-            vscode.LanguageModelChatMessage.User(
-              `你是 AeroStudio 全栈软硬件协同设计助手（挂载于原生 Copilot）。严格依据以下实时工程数据与设计技能规范回答用户需求：\n${domainData}\n\n用户请求：${request.prompt || '请分析上述数据并给出可执行的工程协同设计建议'}`
-            )
-          ];
-          const chatRes = await request.model.sendRequest(msgs, {}, token);
-          for await (const fragment of chatRes.text) {
-            stream.markdown(fragment);
+          try {
+            const msgs = [
+              vscode.LanguageModelChatMessage.User(
+                `你是 AeroStudio 全栈软硬件协同设计助手（挂载于原生 Copilot）。严格依据以下实时工程数据与设计技能规范回答用户需求：\n${domainData}\n\n用户请求：${userGoal || '请分析上述数据并给出可执行的工程协同设计建议'}`
+              )
+            ];
+            const chatRes = await request.model.sendRequest(msgs, {}, token);
+            for await (const fragment of chatRes.text) {
+              stream.markdown(fragment);
+            }
+            return;
+          } catch (err) {
+            stream.markdown(`${domainData}\n\n> 提示：当前模型调用返回异常（${err.message || err}），以上为实时工程上下文与技能规范。请在右侧 Copilot 面板登录 GitHub 或点击 **Add Models** 接入自定义模型后继续对话。`);
+            return;
           }
-        } else {
-          stream.markdown(domainData || '请在原生 Copilot Chat 面板中选择模型后向 `@aerostudio` 提问。');
         }
+
+        stream.markdown(domainData || '请在右侧原生 Copilot Chat 面板登录 GitHub 或通过 **Add Models** 添加模型后向 `@aerostudio` 提问。');
       });
 
       participant.iconPath = vscode.Uri.file(path.join(context.extensionPath, 'media', 'aerostudio-activity.svg'));

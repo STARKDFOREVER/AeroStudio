@@ -2,38 +2,40 @@ const fs = require('fs');
 const path = require('path');
 const vscode = require('vscode');
 const toolRegistry = require('./toolRegistry');
+const { ensureEffectiveRoot } = require('./workspaceBootstrap');
 
 let collabDiag = null;
+let extPathRef = '';
 
 function init(context) {
+  extPathRef = context.extensionPath;
   collabDiag = vscode.languages.createDiagnosticCollection('aerostudio-collab');
   context.subscriptions.push(collabDiag);
 }
 
-function getProjectContractPath() {
-  const ws = toolRegistry.getWorkspaceRoot();
-  if (!ws) return '';
-  const p = path.join(ws, 'aerostudio.project.json');
-  return fs.existsSync(p) ? p : '';
+function getEffectiveRoot() {
+  return ensureEffectiveRoot(extPathRef);
 }
 
 function loadProjectContract() {
-  const p = getProjectContractPath();
-  if (!p) return null;
-  return { path: p, data: JSON.parse(fs.readFileSync(p, 'utf8')) };
+  const root = getEffectiveRoot();
+  const p = path.join(root, 'aerostudio.project.json');
+  if (!fs.existsSync(p)) return null;
+  return { root, path: p, data: JSON.parse(fs.readFileSync(p, 'utf8')) };
 }
 
 /**
  * Generates synchronized firmware C/C++ pin header, Zephyr DeviceTree overlay,
- * and PX4/ROS2/Gazebo simulation parameters from the single source of truth aerostudio.project.json.
+ * and PX4/ROS2/Gazebo simulation parameters from aerostudio.project.json,
+ * and immediately opens the generated C++ header in the editor.
  */
 async function syncHwSwDesign() {
   const loaded = loadProjectContract();
   if (!loaded) {
-    vscode.window.showWarningMessage('当前工作区未找到 aerostudio.project.json 协同设计契约文件。');
+    vscode.window.showErrorMessage('无法初始化 aerostudio.project.json');
     return { ok: false, error: 'aerostudio.project.json not found' };
   }
-  const ws = toolRegistry.getWorkspaceRoot();
+  const ws = loaded.root;
   const cfg = loaded.data;
   const pinMap = cfg.pinMap || [];
 
@@ -87,9 +89,16 @@ async function syncHwSwDesign() {
   ].join('\n') + '\n';
   fs.writeFileSync(simPath, simYaml, 'utf8');
 
-  vscode.window.showInformationMessage('AeroStudio 协同引擎：已同步生成 C++ 引脚头文件、Zephyr DeviceTree 与仿真/ROS 参数！');
+  // Open the generated C++ header so the user immediately sees the synced output
+  try {
+    const doc = await vscode.workspace.openTextDocument(headerPath);
+    await vscode.window.showTextDocument(doc, { preview: false });
+  } catch (_) {}
+
+  vscode.window.showInformationMessage(`已同步生成 3 个跨模块文件至 ${path.join(ws, 'generated')}（C++ 头文件、Zephyr DTS、仿真参数）`);
   return {
     ok: true,
+    root: ws,
     generated: [
       path.relative(ws, headerPath),
       path.relative(ws, dtsPath),
@@ -150,35 +159,34 @@ function checkDesignConsistency() {
     collabDiag.set(vscode.Uri.file(contractPath), diags);
   }
 
-  return { ok: true, issueCount: issues.length, issues };
+  return { ok: true, contractPath, pinCount: (cfg.pinMap || []).length, railCount: (cfg.powerTree || []).length, issueCount: issues.length, issues };
 }
 
-/**
- * Hands off 3D PCB model from KiCad CLI to FreeCAD (ECAD -> MCAD).
- */
 async function exportEcadToMcadStep() {
   const kicadCli = toolRegistry.getTool('kicad-cli');
   if (!kicadCli || !kicadCli.installed) {
-    vscode.window.showWarningMessage('需要 kicad-cli 导出 3D STEP 模型给 FreeCAD；请先编译 upstream/kicad 或安装 KiCad 9。');
+    await toolRegistry.promptInstallTool(kicadCli || toolRegistry.getTool('kicad'));
     return { ok: false, error: 'kicad-cli not found' };
   }
+  const ws = getEffectiveRoot();
   const pcb = toolRegistry.findWorkspaceFileByExt(['.kicad_pcb']);
   if (!pcb) {
-    vscode.window.showWarningMessage('当前工作区未找到 .kicad_pcb 文件。');
+    vscode.window.showWarningMessage(`工作区 ${ws} 下未找到 .kicad_pcb 文件，请先创建或打开 KiCad 工程。`);
     return { ok: false, error: 'no .kicad_pcb file' };
   }
-  const ws = toolRegistry.getWorkspaceRoot();
   const outStep = path.join(ws, 'hardware', 'mcad', 'aerostudio_fc.step');
   fs.mkdirSync(path.dirname(outStep), { recursive: true });
   toolRegistry.runSafeTerminal(
     'ECAD -> MCAD STEP',
-    `& "${kicadCli.exePath}" pcb export step --subst-models --output "${outStep}" "${pcb}"`
+    `& "${kicadCli.exePath}" pcb export step --subst-models --output "${outStep}" "${pcb}"`,
+    { cwd: ws }
   );
   return { ok: true, stepPath: outStep };
 }
 
 module.exports = {
   init,
+  getEffectiveRoot,
   loadProjectContract,
   syncHwSwDesign,
   checkDesignConsistency,

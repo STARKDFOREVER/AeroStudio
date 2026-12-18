@@ -1,0 +1,151 @@
+{
+  "folders": [
+    {
+      "name": "00. AeroStudio (Root, Collab Contract & Design Skills)",
+      "path": "."
+    },
+    {
+      "name": "01. VS Code Core (Code - OSS)",
+      "path": "upstream/vscode"
+    },
+    {
+      "name": "02. Copilot Chat (Official OSS)",
+      "path": "upstream/vscode-copilot-chat"
+    },
+    {
+      "name": "03. KiCad 9 (EDA / PCB)",
+      "path": "upstream/kicad"
+    },
+    {
+      "name": "04. ngspice (SPICE 引擎)",
+      "path": "upstream/ngspice"
+    },
+    {
+      "name": "05. FreeCAD",
+      "path": "upstream/FreeCAD"
+    },
+    {
+      "name": "06. OpenSCAD",
+      "path": "upstream/openscad"
+    },
+    {
+      "name": "07. Yosys",
+      "path": "upstream/yosys"
+    },
+    {
+      "name": "08. Verilator",
+      "path": "upstream/verilator"
+    },
+    {
+      "name": "09. sigrok PulseView",
+      "path": "upstream/pulseview"
+    },
+    {
+      "name": "10. PX4-Autopilot",
+      "path": "upstream/PX4-Autopilot"
+    },
+    {
+      "name": "11. ArduPilot",
+      "path": "upstream/ardupilot"
+    },
+    {
+      "name": "12. Betaflight",
+      "path": "upstream/betaflight"
+    },
+    {
+      "name": "13. MAVLink Protocol",
+      "path": "upstream/mavlink"
+    },
+    {
+      "name": "14. Micro-XRCE-DDS-Agent",
+      "path": "upstream/Micro-XRCE-DDS-Agent"
+    },
+    {
+      "name": "15. QGroundControl (GCS)",
+      "path": "upstream/qgroundcontrol"
+    },
+    {
+      "name": "16. Gazebo Harmonic (gz-sim)",
+      "path": "upstream/gz-sim"
+    },
+    {
+      "name": "17. PlotJuggler",
+      "path": "upstream/PlotJuggler"
+    },
+    {
+      "name": "18. PX4 Flight Review",
+      "path": "upstream/flight_review"
+    },
+    {
+      "name": "19. STM32CubeH7 HAL/LL",
+      "path": "upstream/STM32CubeH7"
+    },
+    {
+      "name": "20. Espressif ESP-IDF",
+      "path": "upstream/esp-idf"
+    },
+    {
+      "name": "21. Raspberry Pi Pico SDK",
+      "path": "upstream/pico-sdk"
+    },
+    {
+      "name": "22. Apache NuttX RTOS",
+      "path": "upstream/nuttx"
+    },
+    {
+      "name": "23. Zephyr RTOS",
+      "path": "upstream/zephyr"
+    },
+    {
+      "name": "24. FreeRTOS Kernel",
+      "path": "upstream/FreeRTOS-Kernel"
+    },
+    {
+      "name": "25. RT-Thread RTOS",
+      "path": "upstream/rt-thread"
+    },
+    {
+      "name": "26. Rust Embassy",
+      "path": "upstream/embassy"
+    },
+    {
+      "name": "27. PlatformIO Core",
+      "path": "upstream/platformio-core"
+    },
+    {
+      "name": "28. OpenOCD",
+      "path": "upstream/openocd"
+    },
+    {
+      "name": "29. probe-rs",
+      "path": "upstream/probe-rs"
+    },
+    {
+      "name": "30. Cortex-Debug Extension",
+      "path": "upstream/cortex-debug"
+    },
+    {
+      "name": "31. Eclipse Zenoh",
+      "path": "upstream/zenoh"
+    },
+    {
+      "name": "32. Zenoh ROS 2 DDS Bridge",
+      "path": "upstream/zenoh-plugin-ros2dds"
+    },
+    {
+      "name": "33. QEMU",
+      "path": "upstream/qemu"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true
+    },
+    "search.exclude": {
+      "**/build": true,
+      "**/node_modules": true,
+      "**/out": true,
+      "**/target": true
+    }
+  }
+}

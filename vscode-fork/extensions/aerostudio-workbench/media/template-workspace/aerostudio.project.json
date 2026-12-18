@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectName": "AeroStudio-FC-H743",
+  "target": {
+    "mcu": "STM32H743VIT6",
+    "architecture": "ARM Cortex-M7",
+    "sysclkMHz": 480,
+    "hseMHz": 25,
+    "rtos": "Apache NuttX",
+    "compatibleRtos": ["Apache NuttX", "Zephyr RTOS", "FreeRTOS", "RT-Thread", "ChibiOS", "Rust Embassy"]
+  },
+  "mechanical": {
+    "boardWidthMm": 36.0,
+    "boardHeightMm": 36.0,
+    "boardThicknessMm": 1.6,
+    "mountingPatternMm": 30.5,
+    "mountingHoleDiameterMm": 3.2,
+    "stepOutputPath": "hardware/mcad/aerostudio_fc.step",
+    "freecadProjectPath": "hardware/mcad/aerostudio_frame.FCStd"
+  },
+  "powerTree": [
+    { "rail": "VBAT", "nominalV": 22.2, "minV": 18.0, "maxV": 26.1, "source": "6S LiPo", "maxCurrentA": 120.0 },
+    { "rail": "5V_BEC", "nominalV": 5.0, "minV": 4.85, "maxV": 5.15, "regulator": "TPS54302", "maxCurrentA": 3.0 },
+    { "rail": "3V3_MCU", "nominalV": 3.3, "minV": 3.2, "maxV": 3.4, "regulator": "LP5907-3.3", "maxCurrentA": 0.25 },
+    { "rail": "3V3_IMU_CLEAN", "nominalV": 3.3, "minV": 3.25, "maxV": 3.35, "regulator": "LP5907-3.3 (Dedicated)", "maxCurrentA": 0.25 }
+  ],
+  "pinMap": [
+    { "net": "IMU1_SPI1_SCK",  "pin": "PA5",  "peripheral": "SPI1",   "device": "ICM-42688-P", "voltageV": 3.3, "busFreqHz": 24000000, "dma": true },
+    { "net": "IMU1_SPI1_MISO", "pin": "PA6",  "peripheral": "SPI1",   "device": "ICM-42688-P", "voltageV": 3.3, "busFreqHz": 24000000, "dma": true },
+    { "net": "IMU1_SPI1_MOSI", "pin": "PA7",  "peripheral": "SPI1",   "device": "ICM-42688-P", "voltageV": 3.3, "busFreqHz": 24000000, "dma": true },
+    { "net": "IMU1_CS",        "pin": "PC4",  "peripheral": "GPIO",   "device": "ICM-42688-P", "voltageV": 3.3 },
+    { "net": "IMU2_SPI2_SCK",  "pin": "PB13", "peripheral": "SPI2",   "device": "BMI088",      "voltageV": 3.3, "busFreqHz": 10000000, "dma": true },
+    { "net": "IMU2_SPI2_MISO", "pin": "PB14", "peripheral": "SPI2",   "device": "BMI088",      "voltageV": 3.3, "busFreqHz": 10000000, "dma": true },
+    { "net": "IMU2_SPI2_MOSI", "pin": "PB15", "peripheral": "SPI2",   "device": "BMI088",      "voltageV": 3.3, "busFreqHz": 10000000, "dma": true },
+    { "net": "BARO_I2C1_SCL",  "pin": "PB6",  "peripheral": "I2C1",   "device": "BMP390",      "voltageV": 3.3, "busFreqHz": 400000 },
+    { "net": "BARO_I2C1_SDA",  "pin": "PB7",  "peripheral": "I2C1",   "device": "BMP390",      "voltageV": 3.3, "busFreqHz": 400000 },
+    { "net": "GPS_UART1_TX",   "pin": "PA9",  "peripheral": "USART1", "device": "u-blox ZED-F9P", "voltageV": 3.3, "baud": 921600 },
+    { "net": "GPS_UART1_RX",   "pin": "PA10", "peripheral": "USART1", "device": "u-blox ZED-F9P", "voltageV": 3.3, "baud": 921600 },
+    { "net": "ESC_M1_DSHOT",   "pin": "PE9",  "peripheral": "TIM1_CH1", "device": "4-in-1 ESC", "voltageV": 3.3, "protocol": "DShot600" },
+    { "net": "ESC_M2_DSHOT",   "pin": "PE11", "peripheral": "TIM1_CH2", "device": "4-in-1 ESC", "voltageV": 3.3, "protocol": "DShot600" },
+    { "net": "ESC_M3_DSHOT",   "pin": "PE13", "peripheral": "TIM1_CH3", "device": "4-in-1 ESC", "voltageV": 3.3, "protocol": "DShot600" },
+    { "net": "ESC_M4_DSHOT",   "pin": "PE14", "peripheral": "TIM1_CH4", "device": "4-in-1 ESC", "voltageV": 3.3, "protocol": "DShot600" },
+    { "net": "SWDIO",          "pin": "PA13", "peripheral": "SWD",    "device": "ST-Link V3",  "voltageV": 3.3 },
+    { "net": "SWCLK",          "pin": "PA14", "peripheral": "SWD",    "device": "ST-Link V3",  "voltageV": 3.3 }
+  ],
+  "simulation": {
+    "airframe": "gz_x500",
+    "loopRateHz": 1000,
+    "mavlinkUdpPort": 14550,
+    "ros2DomainId": 0,
+    "zenohRouter": "tcp/127.0.0.1:7447"
+  }
+}

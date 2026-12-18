@@ -1,7 +1,13 @@
-name: Build Genuine Code-OSS AeroStudio (from microsoft/vscode)
+name: Build AeroStudio All-in-One IDE (Code-OSS + Native Dock + Offline Toolchain)
 
 on:
   workflow_dispatch:
+    inputs:
+      bundle_toolchains:
+        description: "Bundle offline ARM GCC + CMake + Ninja + OpenOCD into .exe"
+        required: false
+        default: "true"
+        type: string
   push:
     tags:
       - "code-oss-v*"
@@ -12,14 +18,13 @@ permissions:
 jobs:
   build-win64-code-oss:
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
-      - name: Enable Git Long Paths & Clone Official microsoft/vscode (Code - OSS)
+      - name: Clone Official microsoft/vscode (Code - OSS)
         shell: bash
         run: |
-          git config --global core.longpaths true
           git clone --depth 1 https://github.com/microsoft/vscode.git upstream/vscode
 
       - uses: actions/setup-node@v4
@@ -30,39 +35,47 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Enable Corepack (pnpm)
-        working-directory: upstream/vscode
+      - name: Apply AeroStudio Core Patch, Branding, Icons & Built-in Workbench
         shell: bash
         run: |
-          corepack enable
-          corepack prepare --activate
-          node -v
-          pnpm -v
-
-      - name: Apply AeroStudio Branding, Open VSX Gallery, Blue-Ribbon A Icon & Built-in Extension
-        shell: bash
-        run: |
+          node scripts/patch_vscode_core.js upstream/vscode
           cp vscode-fork/product.aerostudio.json upstream/vscode/product.json
-          cp desktop-ide/assets/icon.ico upstream/vscode/resources/win32/code.ico
-          cp desktop-ide/assets/icon.png upstream/vscode/resources/linux/code.png
+          if [ -f desktop-ide/assets/icon.ico ]; then cp desktop-ide/assets/icon.ico upstream/vscode/resources/win32/code.ico; fi
+          if [ -f desktop-ide/assets/icon.png ]; then cp desktop-ide/assets/icon.png upstream/vscode/resources/linux/code.png; fi
           rm -rf upstream/vscode/extensions/aerostudio-workbench
           cp -r vscode-fork/extensions/aerostudio-workbench upstream/vscode/extensions/aerostudio-workbench
 
-      - name: Compile Genuine Code-OSS & Package Windows User Setup (.exe)
+      - name: Compile Genuine Code-OSS (Win64 Min)
         working-directory: upstream/vscode
+        shell: bash
         env:
           NODE_OPTIONS: "--max-old-space-size=8192"
         run: |
+          corepack enable
           pnpm install --frozen-lockfile
           pnpm run gulp vscode-win32-x64-min
+
+      - name: Bundle Native Win32 Dock Host & Offline Embedded Toolchains (ARM GCC / CMake / Ninja / OpenOCD)
+        if: ${{ github.event.inputs.bundle_toolchains != 'false' }}
+        shell: pwsh
+        run: |
+          .\scripts\bundle_offline_toolchains.ps1 -AppBuildDir "upstream\VSCode-win32-x64" -RepoRoot "."
+
+      - name: Package All-in-One Windows User Setup (.exe)
+        working-directory: upstream/vscode
+        shell: bash
+        env:
+          NODE_OPTIONS: "--max-old-space-size=8192"
+        run: |
           pnpm run gulp vscode-win32-x64-inno-updater
           pnpm run gulp vscode-win32-x64-user-setup
+          ls -lh .build/win32-x64/user-setup/
 
-      - name: Publish Genuine Code-OSS AeroStudio .exe to GitHub Release
+      - name: Publish AeroStudio All-in-One .exe to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: AeroStudio (Genuine Code - OSS) ${{ github.ref_name }}
+          name: AeroStudio All-in-One IDE ${{ github.ref_name }}
           body_path: RELEASE_NOTES.md
           files: |
             upstream/vscode/.build/win32-x64/user-setup/*.exe

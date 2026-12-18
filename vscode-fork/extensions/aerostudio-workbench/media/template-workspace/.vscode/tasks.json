@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AeroStudio: Clone All 22 Open-Source Repos",
+      "type": "shell",
+      "command": "bash scripts/bootstrap_upstream_repos.sh all",
+      "windows": { "command": "powershell -ExecutionPolicy Bypass -File scripts/bootstrap_upstream_repos.ps1 all" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AeroStudio: Sync Official Chip Datasheets (ETag/SHA-256)",
+      "type": "shell",
+      "command": "python3 tools/datasheet_updater.py --sync",
+      "problemMatcher": []
+    },
+    {
+      "label": "AeroStudio: Build PX4 SITL (from upstream/PX4-Autopilot)",
+      "type": "shell",
+      "command": "bash scripts/build_from_source.sh PX4-Autopilot",
+      "windows": { "command": "wsl.exe -e bash -lc 'bash scripts/build_from_source.sh PX4-Autopilot'" },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "AeroStudio: Build KiCad 9 (from upstream/kicad)",
+      "type": "shell",
+      "command": "bash scripts/build_from_source.sh kicad",
+      "windows": { "command": "wsl.exe -e bash -lc 'bash scripts/build_from_source.sh kicad'" },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "AeroStudio: Build PlotJuggler Real-Time Scope (from upstream/PlotJuggler)",
+      "type": "shell",
+      "command": "bash scripts/build_from_source.sh PlotJuggler",
+      "windows": { "command": "wsl.exe -e bash -lc 'bash scripts/build_from_source.sh PlotJuggler'" },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

@@ -61,9 +61,13 @@ class DesignSkillsTreeProvider {
     return listDesignSkills(this.extensionPath).map(s => {
       const ti = new vscode.TreeItem(s.name, vscode.TreeItemCollapsibleState.None);
       ti.description = s.description;
-      ti.tooltip = `${s.name}\n${s.description}\n路径: ${s.filePath}`;
-      ti.iconPath = new vscode.ThemeIcon('mortar-board');
-      ti.command = { command: 'aerostudio.openDesignSkill', title: s.name, arguments: [s.filePath] };
+      ti.tooltip = `点击直接在 Copilot Chat 中调用 @aerostudio /skill ${s.name}\n点击右侧编辑图标可查看/修改技能规范\n${s.filePath}`;
+      ti.contextValue = 'aerostudioDesignSkill';
+      ti.skillName = s.name;
+      ti.filePath = s.filePath;
+      ti.iconPath = new vscode.ThemeIcon('sparkle');
+      // Primary click INVOKES the skill in native Copilot Chat instead of only opening a markdown file!
+      ti.command = { command: 'aerostudio.invokeDesignSkill', title: `调用技能 ${s.name}`, arguments: [s.name, s.filePath] };
       return ti;
     });
   }

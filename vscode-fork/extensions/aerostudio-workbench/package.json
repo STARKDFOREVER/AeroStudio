@@ -1,8 +1,8 @@
 {
   "name": "aerostudio-workbench",
-  "displayName": "AeroStudio Full-Stack Collaborative Integration",
-  "description": "Source-level integration for 33 mature open-source software/hardware codebases, cross-module HW/SW/MCAD collaborative design bus, and modular AI Agent design skills for native VS Code + Copilot.",
-  "version": "6.0.0",
+  "displayName": "AeroStudio All-in-One IDE Workbench",
+  "description": "Code-OSS fork core integration: Win32 native HWND window docking (KiCad/FreeCAD/QGC/Gazebo), bundled offline embedded toolchains (ARM GCC/CMake/Ninja/OpenOCD), autonomous branding & private update channel, 33 upstream OSS codebases, and Copilot design skills.",
+  "version": "7.0.0",
   "publisher": "aerostudio",
   "engines": {
     "vscode": "^1.95.0"
@@ -18,6 +18,11 @@
   ],
   "main": "./extension.js",
   "contributes": {
+    "configurationDefaults": {
+      "workbench.colorTheme": "Default Dark Modern",
+      "terminal.integrated.inheritEnv": true,
+      "files.autoSave": "afterDelay"
+    },
     "viewsContainers": {
       "activitybar": [
         {
@@ -36,11 +41,11 @@
       "aerostudio-fc": [
         {
           "id": "aerostudio.collabTree",
-          "name": "跨模块协同设计 (ECAD / MCAD / 固件 / 仿真)"
+          "name": "原生窗口嵌入 · 离线工具链 · 跨模块协同"
         },
         {
           "id": "aerostudio.designSkillsTree",
-          "name": "AI 工程设计技能库 (Design Skills)"
+          "name": "AI 工程设计技能库（点击在 Copilot 中执行）"
         },
         {
           "id": "aerostudio.upstreamSourcesTree",
@@ -87,12 +92,10 @@
       {
         "name": "aerostudio_load_design_skill",
         "displayName": "AeroStudio: Load Engineering Design Skill",
-        "modelDescription": "Load the full engineering methodology and checklist of a specific AeroStudio design skill (pcb-4layer-design, power-spice-integrity, firmware-rtos-realtime, ecad-mcad-collab, sitl-pid-tuning, ros2-zenoh-companion).",
+        "modelDescription": "Load the full engineering methodology and checklist of a specific AeroStudio design skill.",
         "inputSchema": {
           "type": "object",
-          "properties": {
-            "skillName": { "type": "string", "description": "Skill name or keyword" }
-          },
+          "properties": { "skillName": { "type": "string", "description": "Skill name or keyword" } },
           "required": ["skillName"]
         }
       },
@@ -128,6 +131,11 @@
       }
     ],
     "commands": [
+      { "command": "aerostudio.dockNativeWindow", "title": "AeroStudio: 原生嵌入桌面窗口到编辑器 (KiCad/FreeCAD/QGC/Gazebo)", "icon": "$(window)" },
+      { "command": "aerostudio.undockAllWindows", "title": "AeroStudio: 释放/还原已嵌入的原生桌面窗口", "icon": "$(export)" },
+      { "command": "aerostudio.checkToolchains", "title": "AeroStudio: 离线嵌入式工具链体检 (ARM GCC/CMake/Ninja/OpenOCD)", "icon": "$(tools)" },
+      { "command": "aerostudio.checkUpdates", "title": "AeroStudio: 检查私有发布通道更新", "icon": "$(cloud-download)" },
+      { "command": "aerostudio.openDefaultWorkspace", "title": "AeroStudio: 打开默认工程工作区 (~/AeroStudioWorkspace)", "icon": "$(folder-opened)" },
       { "command": "aerostudio.refreshSources", "title": "AeroStudio: 刷新 33 个开源源码树与技能库", "icon": "$(refresh)" },
       { "command": "aerostudio.cloneAllSources", "title": "AeroStudio: 按领域或全部拉取开源源码", "icon": "$(cloud-download)" },
       { "command": "aerostudio.manageSourceRepo", "title": "AeroStudio: 管理上游开源仓库（克隆/编译/运行/导出补丁）" },
@@ -135,7 +143,8 @@
       { "command": "aerostudio.checkDesignConsistency", "title": "AeroStudio: 运行跨模块设计一致性检查" },
       { "command": "aerostudio.exportEcadToMcad", "title": "AeroStudio: 导出 KiCad 3D STEP 给 FreeCAD (ECAD→MCAD)" },
       { "command": "aerostudio.openProjectContract", "title": "AeroStudio: 打开协同设计契约 aerostudio.project.json" },
-      { "command": "aerostudio.openDesignSkill", "title": "AeroStudio: 查看工程设计技能文档" },
+      { "command": "aerostudio.invokeDesignSkill", "title": "AeroStudio: 在原生 Copilot Chat 中执行设计技能" },
+      { "command": "aerostudio.openDesignSkill", "title": "AeroStudio: 查看/编辑工程设计技能文档", "icon": "$(edit)" },
       { "command": "aerostudio.kicadDrc", "title": "AeroStudio: KiCad CLI 运行真实 PCB DRC" },
       { "command": "aerostudio.syncDatasheets", "title": "AeroStudio: 同步并刷新官方芯片数据手册", "icon": "$(sync)" },
       { "command": "aerostudio.openDatasheetUrl", "title": "AeroStudio: 打开官方原厂 PDF 手册" }
@@ -145,7 +154,25 @@
         { "command": "aerostudio.cloneAllSources", "when": "view == aerostudio.upstreamSourcesTree", "group": "navigation" },
         { "command": "aerostudio.refreshSources", "when": "view == aerostudio.upstreamSourcesTree", "group": "navigation" },
         { "command": "aerostudio.syncDatasheets", "when": "view == aerostudio.datasheetsTree", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "aerostudio.openDesignSkill", "when": "view == aerostudio.designSkillsTree && viewItem == aerostudioDesignSkill", "group": "inline" }
       ]
+    },
+    "configuration": {
+      "title": "AeroStudio",
+      "properties": {
+        "aerostudio.defaultWorkspaceDir": {
+          "type": "string",
+          "default": "",
+          "description": "当未打开任何文件夹时，AeroStudio 默认自动使用的本地工程与开源源码根目录（留空则为 ~/AeroStudioWorkspace）。"
+        },
+        "aerostudio.updateFeedUrl": {
+          "type": "string",
+          "default": "https://api.github.com/repos/STARKDFOREVER/AeroStudio/releases/latest",
+          "description": "AeroStudio 私有/自主发布通道 JSON API 地址（支持 GitHub Releases 或内网私有更新服务）。"
+        }
+      }
     }
   }
 }
