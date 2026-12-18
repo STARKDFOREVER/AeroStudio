@@ -1,38 +1,44 @@
 appId: com.aerostudio.ide
 productName: AeroStudio
-copyright: Copyright © 2026 AeroStudio Contributors
+copyright: Copyright © 2026 AeroStudio
 directories:
   output: dist
   buildResources: assets
 files:
-  - "electron-app/**/*"
+  - "main.js"
+  - "preload.js"
   - "web/**/*"
+  - "assets/**/*"
+  - "i18n/**/*"
   - "plugins/**/*"
-  - "../datasheets/registry.json"
-  - "../tools/datasheet_updater.py"
-  - "../agent/mcp_fc_server.py"
 extraResources:
-  - from: "assets"
-    to: "assets"
+  - from: "../datasheets"
+    to: "datasheets"
+  - from: "../tools"
+    to: "tools"
+  - from: "../agent"
+    to: "agent"
 win:
   icon: assets/icon.ico
+  artifactName: "${productName}-${version}-${arch}.${ext}"
   target:
     - target: nsis
-      arch: [x64, arm64]
+      arch: [x64]
     - target: portable
       arch: [x64]
 nsis:
+  artifactName: "${productName}-Setup-${version}.exe"
   oneClick: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
+portable:
+  artifactName: "${productName}-${version}-Portable.exe"
 mac:
   icon: assets/icon.png
   category: public.app-category.developer-tools
   target:
     - target: dmg
-      arch: [arm64, x64]
-    - target: zip
       arch: [arm64, x64]
 linux:
   icon: assets/icon.png
@@ -40,6 +46,3 @@ linux:
   target:
     - AppImage
     - deb
-publish:
-  provider: github
-  releaseType: release

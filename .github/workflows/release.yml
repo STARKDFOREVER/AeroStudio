@@ -16,26 +16,65 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build & Test C++20 Flight Controller SDK
         run: make test
-      - name: Self-Test MCP AI Agent & SPICE Engine
-        run: python3 agent/mcp_fc_server.py --self-test
+      - name: Self-Test MCP AI Agent & Datasheet Registry
+        run: |
+          python3 agent/mcp_fc_server.py --self-test
+          python3 tools/datasheet_updater.py --list
 
-  package-desktop:
+  build-installers:
     needs: verify-sdk
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            cmd: npm run dist:win
+          - os: macos-latest
+            cmd: npm run dist:mac
+          - os: ubuntu-latest
+            cmd: npm run dist:linux
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install Desktop IDE Dependencies
+      - name: Install Electron & Builder Dependencies
         working-directory: desktop-ide
-        run: npm ci || npm install
-      - name: Build & Package AeroStudio Installer
+        run: npm install
+      - name: Build AeroStudio Installer (${{ matrix.os }})
         working-directory: desktop-ide
+        run: ${{ matrix.cmd }}
+      - name: Upload Installer Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aerostudio-${{ matrix.os }}
+          path: |
+            desktop-ide/dist/*.exe
+            desktop-ide/dist/*.dmg
+            desktop-ide/dist/*.AppImage
+            desktop-ide/dist/*.deb
+          if-no-files-found: warn
+
+  publish-release:
+    needs: build-installers
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+      - name: Create GitHub Release with Windows .exe & Multi-OS Installers
+        uses: softprops/action-gh-release@v2
+        with:
+          name: AeroStudio ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            release-artifacts/*.exe
+            release-artifacts/*.dmg
+            release-artifacts/*.AppImage
+            release-artifacts/*.deb
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --config electron-builder.yml --publish always
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

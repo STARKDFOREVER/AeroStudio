@@ -7205,6 +7205,59 @@ ${joints}
   // Seed crisp initial curve when user switches to 6dof_sim.live tab
   document.getElementById('nav-sim')?.addEventListener('click', () => setTimeout(() => renderCleanScopeChart('alt'), 60));
 
+
+  // ======================== v22.0: REAL LIVE FETCH FOR CUSTOM IMPORTED AGENT APIs ========================
+  const aiSendBtnV22 = document.getElementById('ai-send-btn');
+  const aiPromptInV22 = document.getElementById('ai-prompt-input');
+  const aiChatBoxV22 = document.getElementById('ai-chat-messages');
+  if (aiSendBtnV22 && aiPromptInV22 && aiChatBoxV22) {
+    aiSendBtnV22.addEventListener('click', async (ev) => {
+      const sel = document.getElementById('ai-model-select');
+      if (!sel || !sel.value.startsWith('custom:')) return; // let built-in handler run for preset models
+      const q = aiPromptInV22.value.trim();
+      if (!q) return;
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      const cid = sel.value.slice('custom:'.length);
+      const custom = (typeof loadCustomLlmApis === 'function' ? loadCustomLlmApis() : []).find(x => x.id === cid);
+      if (!custom) return;
+
+      aiPromptInV22.value = '';
+      const userMsg = document.createElement('div');
+      userMsg.className = 'p-2 rounded bg-[#0078d4]/20 border border-[#0078d4]/40 text-[11.5px] text-[#e2e8f0]';
+      userMsg.textContent = q;
+      aiChatBoxV22.appendChild(userMsg);
+
+      const botMsg = document.createElement('div');
+      botMsg.className = 'p-2.5 rounded bg-[#252526] border border-[#3c3c3c] text-[11.5px] text-[#cccccc] whitespace-pre-wrap';
+      botMsg.textContent = `[${custom.name} · ${custom.modelId}] 正在请求 ${custom.baseUrl} ...`;
+      aiChatBoxV22.appendChild(botMsg);
+      aiChatBoxV22.scrollTop = aiChatBoxV22.scrollHeight;
+
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (custom.apiKey) headers['Authorization'] = `Bearer ${custom.apiKey}`;
+        const resp = await fetch(custom.baseUrl, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            model: custom.modelId,
+            messages: [
+              { role: 'system', content: 'You are AeroStudio Flight Controller AI Agent (STM32/PX4/ArduPilot/ROS2/KiCad expert).' },
+              { role: 'user', content: q }
+            ]
+          })
+        });
+        const data = await resp.json();
+        const reply = data?.choices?.[0]?.message?.content || JSON.stringify(data, null, 2);
+        botMsg.textContent = reply;
+      } catch (err) {
+        botMsg.textContent = `请求自定义 API 失败 (${err.message})。\n请检查 Endpoint (${custom.baseUrl})、API Key 或目标服务器的 CORS 策略（桌面安装版 AeroStudio.exe 下无浏览器跨域限制）。`;
+      }
+      aiChatBoxV22.scrollTop = aiChatBoxV22.scrollHeight;
+    }, true);
+  }
+
 })();
 </script>
 </body>
