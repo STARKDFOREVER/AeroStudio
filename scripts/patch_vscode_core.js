@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * AeroStudio Code-OSS Core Patcher & De-Brander (v7.1.0).
+ * AeroStudio Code-OSS Core Patcher & De-Brander (v7.1.1).
  * Idempotently patches upstream/vscode so AeroStudio becomes an autonomous IDE fork:
- *  1. Electron Main Process (src/main.ts):
+ *  1. Electron Main Process (src/mainImpl.ts, with fallback to src/main.ts):
  *     Prepends bundled offline embedded toolchains (arm-none-eabi-gcc, cmake, ninja, openocd)
  *     into process.env.PATH before any window, language server, or terminal starts,
  *     and exports AEROSTUDIO_TOOLCHAIN_ROOT / AEROSTUDIO_NATIVE_DOCK_EXE.
  *  2. De-branding Core UI Strings:
  *     Replaces visible "Code - OSS" / "Visual Studio Code" labels in Welcome / Getting Started
- *     and About / Titlebar fallbacks with "AeroStudio" without breaking TypeScript or Copilot.
+ *     with "AeroStudio" without breaking TypeScript or Copilot.
  *  3. Windows InnoSetup Installer (build/win32/code.iss):
- *     Rebrands installer output & wizard strings from VSCodeSetup -> AeroStudioSetup.
+ *     Rebrands installer output filename from VSCodeSetup -> AeroStudioSetup.
  */
 const fs = require('fs');
 const path = require('path');
@@ -18,20 +18,33 @@ const path = require('path');
 const vscodeDir = process.argv[2] || path.resolve('upstream/vscode');
 
 function patchElectronMain() {
+  // Upstream microsoft/vscode split main.ts into main.ts (bootstrap) + mainImpl.ts (imports path & original-fs).
+  const mainImplPath = path.join(vscodeDir, 'src', 'mainImpl.ts');
   const mainTsPath = path.join(vscodeDir, 'src', 'main.ts');
-  if (!fs.existsSync(mainTsPath)) {
-    console.warn('[AeroStudio Core Patch] src/main.ts not found, skipping main patch.');
-    return;
-  }
-  let content = fs.readFileSync(mainTsPath, 'utf8');
-  const MARKER = '// [AEROSTUDIO-CORE-PATCH:TOOLCHAIN-ENV]';
-  if (content.includes(MARKER)) {
-    console.log('[AeroStudio Core Patch] Electron main patch already applied.');
+  const targetPath = fs.existsSync(mainImplPath) ? mainImplPath : mainTsPath;
+
+  if (!fs.existsSync(targetPath)) {
+    console.warn('[AeroStudio Core Patch] Neither src/mainImpl.ts nor src/main.ts found, skipping.');
     return;
   }
 
+  let content = fs.readFileSync(targetPath, 'utf8');
+  const MARKER = '// [AEROSTUDIO-CORE-PATCH:TOOLCHAIN-ENV]';
+  if (content.includes(MARKER)) {
+    console.log('[AeroStudio Core Patch] Electron main patch already applied to', targetPath);
+    return;
+  }
+
+  const hasPathImport = /import\s+\*\s+as\s+path\s+from\s+['"](?:node:)?path['"]/.test(content);
+  const hasFsImport = /import\s+\*\s+as\s+fs\s+from\s+['"](?:node:fs|fs|original-fs)['"]/.test(content);
+
+  const extraImports = [
+    !hasPathImport ? "import * as path from 'node:path';" : '',
+    !hasFsImport ? "import * as fs from 'node:fs';" : ''
+  ].filter(Boolean).join('\n');
+
   const patchSnippet = `
-${MARKER}
+${extraImports ? extraImports + '\n' : ''}${MARKER}
 (function injectAeroStudioBundledToolchains(): void {
 \ttry {
 \t\tconst resourcesPath = (process as NodeJS.Process & { resourcesPath?: string }).resourcesPath;
@@ -74,13 +87,13 @@ ${MARKER}
     lastMatch = m;
   }
   if (!lastMatch) {
-    console.warn('[AeroStudio Core Patch] Import anchor not found in src/main.ts.');
+    console.warn('[AeroStudio Core Patch] Import anchor not found in', targetPath);
     return;
   }
   const insertPos = lastMatch.index + lastMatch[0].length;
   content = content.slice(0, insertPos) + '\n' + patchSnippet + content.slice(insertPos);
-  fs.writeFileSync(mainTsPath, content, 'utf8');
-  console.log('[AeroStudio Core Patch] Patched Electron Main Process:', mainTsPath);
+  fs.writeFileSync(targetPath, content, 'utf8');
+  console.log('[AeroStudio Core Patch] Patched Electron Main Process:', targetPath);
 }
 
 function safeReplaceInFile(relPath, replacements) {
@@ -103,7 +116,6 @@ function safeReplaceInFile(relPath, replacements) {
 }
 
 function debrandCoreUiAndInstaller() {
-  // 1. De-brand Getting Started / Welcome strings safely
   safeReplaceInFile('src/vs/workbench/contrib/welcomeGettingStarted/common/gettingStartedContent.ts', [
     [/Get Started with VS Code/g, 'Get Started with AeroStudio'],
     [/Learn the Fundamentals of VS Code/g, 'Learn AeroStudio Full-Stack Workflows'],
@@ -111,22 +123,14 @@ function debrandCoreUiAndInstaller() {
     [/VS Code/g, 'AeroStudio']
   ]);
 
-  // 2. De-brand Welcome Page subtitle & fallback product names
   safeReplaceInFile('src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts', [
     [/Editing evolved/g, 'Full-Stack Flight Controller, ECAD/MCAD & Embedded IDE'],
     [/Code - OSS/g, 'AeroStudio']
   ]);
 
-  // 3. De-brand Windows InnoSetup script (keep all existing macros intact!)
   safeReplaceInFile('build/win32/code.iss', [
     [/OutputBaseFilename=VSCodeSetup/g, 'OutputBaseFilename=AeroStudioSetup'],
     [/OutputBaseFilename=VSCodeUserSetup/g, 'OutputBaseFilename=AeroStudioUserSetup']
-  ]);
-
-  // 4. De-brand Windows gulpfile user-setup output name if hardcoded
-  safeReplaceInFile('build/gulpfile.vscode.win32.ts', [
-    [/VSCodeUserSetup-/g, 'AeroStudioUserSetup-'],
-    [/VSCodeSetup-/g, 'AeroStudioSetup-']
   ]);
 }
 
