@@ -3,17 +3,17 @@
   "nameLong": "AeroStudio IDE",
   "applicationName": "aerostudio",
   "dataFolderName": ".aerostudio",
-  "sharedDataFolderName": ".vscode-oss-shared",
+  "sharedDataFolderName": ".aerostudio-shared",
   "win32MutexName": "aerostudio",
   "licenseName": "MIT",
-  "licenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
-  "serverLicenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+  "licenseUrl": "https://github.com/STARKDFOREVER/AeroStudio/blob/main/LICENSE",
+  "serverLicenseUrl": "https://github.com/STARKDFOREVER/AeroStudio/blob/main/LICENSE",
   "serverGreeting": [],
   "serverLicense": [],
   "serverLicensePrompt": "",
-  "serverApplicationName": "code-server-oss",
-  "serverDataFolderName": ".vscode-server-oss",
-  "tunnelApplicationName": "code-tunnel-oss",
+  "serverApplicationName": "aerostudio-server",
+  "serverDataFolderName": ".aerostudio-server",
+  "tunnelApplicationName": "aerostudio-tunnel",
   "win32DirName": "AeroStudio",
   "win32NameVersion": "AeroStudio",
   "win32RegValueName": "AeroStudio",
@@ -23,12 +23,12 @@
   "win32arm64UserAppId": "{{3AEBF0C8-F733-4AD4-BADE-FDB816D53D7B}",
   "win32AppUserModelId": "AeroStudio.IDE",
   "win32ShellNameShort": "A&eroStudio",
-  "win32TunnelServiceMutex": "vscodeoss-tunnelservice",
-  "win32TunnelMutex": "vscodeoss-tunnel",
+  "win32TunnelServiceMutex": "aerostudio-tunnelservice",
+  "win32TunnelMutex": "aerostudio-tunnel",
   "darwinBundleIdentifier": "com.aerostudio.ide",
   "darwinProfileUUID": "47827DD9-4734-49A0-AF80-7E19B11495CC",
   "darwinProfilePayloadUUID": "CF808BE7-53F3-46C6-A7E2-7EDB98A5E959",
-  "linuxDesktopName": "com.visualstudio.CodeOSS",
+  "linuxDesktopName": "com.aerostudio.IDE",
   "linuxIconName": "aerostudio",
   "licenseFileName": "LICENSE.txt",
   "reportIssueUrl": "https://github.com/STARKDFOREVER/AeroStudio/issues/new",
@@ -170,7 +170,7 @@
   "onboardingKeymaps": [
     {
       "id": "vscode",
-      "label": "VS Code",
+      "label": "AeroStudio Default",
       "description": "Default keyboard mapping"
     },
     {
@@ -253,5 +253,7 @@
     "resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
     "controlUrl": "",
     "recommendationsUrl": ""
-  }
+  },
+  "documentationUrl": "https://github.com/STARKDFOREVER/AeroStudio#readme",
+  "releaseNotesUrl": "https://github.com/STARKDFOREVER/AeroStudio/releases"
 }

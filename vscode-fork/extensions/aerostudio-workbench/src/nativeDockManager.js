@@ -4,7 +4,7 @@ const path = require('path');
 const cp = require('child_process');
 const vscode = require('vscode');
 
-const dockedWindows = new Map(); // hwnd -> { title, process }
+const dockedSessions = new Map(); // hwnd -> { title, process, watcher }
 
 function findCscExe() {
   const candidates = [
@@ -29,7 +29,7 @@ function ensureDockHostExe(extensionPath) {
     : '';
   if (resPath && fs.existsSync(resPath)) return resPath;
 
-  const cachedExe = path.join(os.tmpdir(), 'aerostudio-dock.exe');
+  const cachedExe = path.join(os.tmpdir(), 'aerostudio-dock-v71.exe');
   if (fs.existsSync(cachedExe)) return cachedExe;
 
   const srcCs = path.join(extensionPath, 'media', 'native', 'AeroStudioDock.cs');
@@ -95,44 +95,52 @@ async function dockNativeWindowInteractive(extensionPath) {
     wins.map(w => ({
       label: `$(window) ${w.title}`,
       description: `${w.process} (PID ${w.pid})`,
-      detail: `HWND: ${w.hwnd} · 使用 Win32 SetParent 原生嵌入 AeroStudio 编辑器区域`,
+      detail: `HWND: ${w.hwnd} · Win32 SetParent 原生嵌入并实时跟随 AeroStudio 窗口缩放`,
       win: w
     })),
-    { placeHolder: '选择要原生嵌入 AeroStudio 工作台的桌面应用窗口（优先置顶 KiCad / FreeCAD / QGC / Gazebo）' }
+    { placeHolder: '选择要原生嵌入 AeroStudio 编辑器区域的桌面窗口（KiCad / FreeCAD / QGC / Gazebo 置顶）' }
   );
   if (!pick) return;
 
-  // Dock into central editor region (left sidebar ~310px, top titlebar ~65px, right chat ~360px)
-  const res = runDockCmd(exe, ['dock', String(pick.win.hwnd), '310', '65', '960', '720']);
-  if (res && res.ok) {
-    dockedWindows.set(String(pick.win.hwnd), pick.win);
-    vscode.window.showInformationMessage(
-      `已原生嵌入窗口「${pick.win.title}」(HWND ${pick.win.hwnd})。点击侧边栏「释放/还原已嵌入窗口」可随时恢复为独立桌面窗口。`
-    );
-  } else {
-    vscode.window.showErrorMessage(`窗口嵌入失败：${res?.error || '未知错误'}`);
-  }
+  // Spawn dock-watch daemon so embedded window auto-resizes with AeroStudio (left=310, top=65, right=360, bottom=28)
+  const watcher = cp.spawn(exe, ['dock-watch', String(pick.win.hwnd), '310', '65', '360', '28'], {
+    windowsHide: true,
+    stdio: ['ignore', 'pipe', 'pipe']
+  });
+
+  dockedSessions.set(String(pick.win.hwnd), { ...pick.win, watcher });
+  watcher.on('exit', () => {
+    dockedSessions.delete(String(pick.win.hwnd));
+  });
+
+  vscode.window.showInformationMessage(
+    `已原生嵌入窗口「${pick.win.title}」并开启实时缩放跟随！点击侧边栏「释放/还原已嵌入原生窗口」可随时恢复为独立窗口。`
+  );
 }
 
 async function undockAllNativeWindows(extensionPath) {
   if (process.platform !== 'win32') return;
   const exe = ensureDockHostExe(extensionPath);
   if (!exe) return;
-  if (dockedWindows.size === 0) {
+  if (dockedSessions.size === 0) {
     vscode.window.showInformationMessage('当前没有已嵌入的原生桌面窗口。');
     return;
   }
   let count = 0;
-  for (const [hwnd] of dockedWindows.entries()) {
+  for (const [hwnd, sess] of dockedSessions.entries()) {
+    try { if (sess.watcher) sess.watcher.kill(); } catch (_) {}
     const res = runDockCmd(exe, ['undock', hwnd]);
     if (res && res.ok) count++;
   }
-  dockedWindows.clear();
+  dockedSessions.clear();
   vscode.window.showInformationMessage(`已释放并还原 ${count} 个原生窗口到 Windows 桌面。`);
 }
 
-function getDockedCount() {
-  return dockedWindows.size;
+function disposeAll() {
+  for (const [, sess] of dockedSessions.entries()) {
+    try { if (sess.watcher) sess.watcher.kill(); } catch (_) {}
+  }
+  dockedSessions.clear();
 }
 
 module.exports = {
@@ -140,5 +148,5 @@ module.exports = {
   listDockableWindows,
   dockNativeWindowInteractive,
   undockAllNativeWindows,
-  getDockedCount
+  disposeAll
 };

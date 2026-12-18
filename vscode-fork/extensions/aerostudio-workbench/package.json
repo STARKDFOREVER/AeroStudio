@@ -1,8 +1,8 @@
 {
   "name": "aerostudio-workbench",
-  "displayName": "AeroStudio All-in-One IDE Workbench",
-  "description": "Code-OSS fork core integration: Win32 native HWND window docking (KiCad/FreeCAD/QGC/Gazebo), bundled offline embedded toolchains (ARM GCC/CMake/Ninja/OpenOCD), autonomous branding & private update channel, 33 upstream OSS codebases, and Copilot design skills.",
-  "version": "7.0.0",
+  "displayName": "AeroStudio Full-Stack IDE Core",
+  "description": "AeroStudio native workbench core: MCU/RTOS target engine, Win32 native HWND window docking (KiCad/FreeCAD/QGC/Gazebo), bundled offline embedded toolchains (ARM GCC/CMake/Ninja/OpenOCD), 33 upstream OSS codebases, autonomous branding & private update channel.",
+  "version": "7.1.0",
   "publisher": "aerostudio",
   "engines": {
     "vscode": "^1.95.0"
@@ -19,10 +19,47 @@
   "main": "./extension.js",
   "contributes": {
     "configurationDefaults": {
+      "window.title": "${dirty}${activeEditorShort}${separator}${rootName}${separator}AeroStudio",
       "workbench.colorTheme": "Default Dark Modern",
+      "workbench.tips.enabled": false,
+      "telemetry.telemetryLevel": "off",
+      "update.mode": "none",
       "terminal.integrated.inheritEnv": true,
       "files.autoSave": "afterDelay"
     },
+    "walkthroughs": [
+      {
+        "id": "aerostudio.welcome",
+        "title": "欢迎使用 AeroStudio 全栈飞控与软硬件协同 IDE",
+        "description": "开箱即用：离线嵌入式工具链、Win32 原生窗口嵌入（KiCad/FreeCAD/QGC/Gazebo）、33 个成熟开源底座与 AI 工程协同助手。",
+        "steps": [
+          {
+            "id": "aerostudio.step.target",
+            "title": "1. 选择飞控目标 MCU / RTOS 并同步工程契约",
+            "description": "切换 STM32H7 / STM32F4 / ESP32-S3 / RP2040 硬件平台，自动生成引脚头文件、DeviceTree 与离线 CMake 工具链。\n[切换目标硬件平台](command:aerostudio.switchTarget)",
+            "media": { "svg": "media/aerostudio-activity.svg", "altText": "AeroStudio Target Engine" }
+          },
+          {
+            "id": "aerostudio.step.toolchain",
+            "title": "2. 校验内置离线工具链（ARM GCC / CMake / Ninja / OpenOCD）",
+            "description": "AeroStudio 安装包已内置便携版编译器与调试器，无需手工配置环境变量。\n[立即运行工具链体检](command:aerostudio.checkToolchains)",
+            "media": { "svg": "media/aerostudio-activity.svg", "altText": "AeroStudio Offline Toolchain" }
+          },
+          {
+            "id": "aerostudio.step.dock",
+            "title": "3. 原生嵌入 KiCad 9 / FreeCAD / QGC 桌面窗口",
+            "description": "通过 Win32 HWND SetParent 直接把真实成熟 CAD/EDA/地面站窗口嵌入 AeroStudio 编辑器区域，并实时跟随窗口缩放。\n[选择并嵌入桌面窗口](command:aerostudio.dockNativeWindow)",
+            "media": { "svg": "media/aerostudio-activity.svg", "altText": "AeroStudio Native Dock" }
+          },
+          {
+            "id": "aerostudio.step.sources",
+            "title": "4. 接入 33 个开源上游源码（PX4 / ArduPilot / Zephyr / KiCad / FreeCAD）",
+            "description": "按 8 大专业领域按需克隆、编译、打补丁管理全部成熟开源底座。\n[拉取开源源码模块](command:aerostudio.cloneAllSources)",
+            "media": { "svg": "media/aerostudio-activity.svg", "altText": "AeroStudio Upstream Sources" }
+          }
+        ]
+      }
+    ],
     "viewsContainers": {
       "activitybar": [
         {
@@ -41,7 +78,7 @@
       "aerostudio-fc": [
         {
           "id": "aerostudio.collabTree",
-          "name": "原生窗口嵌入 · 离线工具链 · 跨模块协同"
+          "name": "硬件目标 · 编译烧录 · 原生窗口嵌入 · 协同"
         },
         {
           "id": "aerostudio.designSkillsTree",
@@ -108,13 +145,13 @@
       {
         "name": "aerostudio_check_design_consistency",
         "displayName": "AeroStudio: Check Cross-Module Design Consistency",
-        "modelDescription": "Audit aerostudio.project.json for pin conflicts, voltage-domain mismatches, and power rail errors, publishing diagnostics to VS Code Problems panel.",
+        "modelDescription": "Audit aerostudio.project.json for pin conflicts, voltage-domain mismatches, and power rail errors, publishing diagnostics to AeroStudio Problems panel.",
         "inputSchema": { "type": "object", "properties": {} }
       },
       {
         "name": "aerostudio_run_kicad_drc",
         "displayName": "AeroStudio: Run Real KiCad CLI PCB DRC",
-        "modelDescription": "Run real kicad-cli pcb drc on a .kicad_pcb file and publish violations into VS Code Problems panel.",
+        "modelDescription": "Run real kicad-cli pcb drc on a .kicad_pcb file and publish violations into AeroStudio Problems panel.",
         "inputSchema": {
           "type": "object",
           "properties": { "pcbPath": { "type": "string", "description": "Optional path to .kicad_pcb file" } }
@@ -131,11 +168,14 @@
       }
     ],
     "commands": [
+      { "command": "aerostudio.switchTarget", "title": "AeroStudio: 切换目标硬件芯片 / RTOS / 飞控栈", "icon": "$(circuit-board)" },
+      { "command": "aerostudio.buildFirmware", "title": "AeroStudio: 使用离线工具链一键交叉编译固件 (CMake + Ninja)", "icon": "$(play)" },
+      { "command": "aerostudio.flashFirmware", "title": "AeroStudio: 使用 OpenOCD 一键 SWD 烧录固件", "icon": "$(zap)" },
       { "command": "aerostudio.dockNativeWindow", "title": "AeroStudio: 原生嵌入桌面窗口到编辑器 (KiCad/FreeCAD/QGC/Gazebo)", "icon": "$(window)" },
       { "command": "aerostudio.undockAllWindows", "title": "AeroStudio: 释放/还原已嵌入的原生桌面窗口", "icon": "$(export)" },
       { "command": "aerostudio.checkToolchains", "title": "AeroStudio: 离线嵌入式工具链体检 (ARM GCC/CMake/Ninja/OpenOCD)", "icon": "$(tools)" },
       { "command": "aerostudio.checkUpdates", "title": "AeroStudio: 检查私有发布通道更新", "icon": "$(cloud-download)" },
-      { "command": "aerostudio.openDefaultWorkspace", "title": "AeroStudio: 打开默认工程工作区 (~/AeroStudioWorkspace)", "icon": "$(folder-opened)" },
+      { "command": "aerostudio.openDefaultWorkspace", "title": "AeroStudio: 打开默认工程工作区", "icon": "$(folder-opened)" },
       { "command": "aerostudio.refreshSources", "title": "AeroStudio: 刷新 33 个开源源码树与技能库", "icon": "$(refresh)" },
       { "command": "aerostudio.cloneAllSources", "title": "AeroStudio: 按领域或全部拉取开源源码", "icon": "$(cloud-download)" },
       { "command": "aerostudio.manageSourceRepo", "title": "AeroStudio: 管理上游开源仓库（克隆/编译/运行/导出补丁）" },
@@ -165,7 +205,7 @@
         "aerostudio.defaultWorkspaceDir": {
           "type": "string",
           "default": "",
-          "description": "当未打开任何文件夹时，AeroStudio 默认自动使用的本地工程与开源源码根目录（留空则为 ~/AeroStudioWorkspace）。"
+          "description": "当未打开任何文件夹时，AeroStudio 默认自动使用的本地工程与开源源码根目录（推荐设为 G:\\AeroStudio）。"
         },
         "aerostudio.updateFeedUrl": {
           "type": "string",
