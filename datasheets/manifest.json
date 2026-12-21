@@ -1,0 +1,123 @@
+{
+  "stm32h743-ds": {
+    "part": "STM32H743VI",
+    "vendor": "STMicroelectronics",
+    "official_url": "https://www.st.com/resource/en/datasheet/stm32h743bi.pdf",
+    "etag": "",
+    "last_modified": "",
+    "sha256": "f6e620179006c8c4d497b477ba065edc89c6dd9ac24d9debb3362910651f42ee",
+    "size_bytes": 7075281,
+    "local_file": "datasheets/cache/stm32h743-ds.pdf",
+    "synced_at": "2026-12-21T09:58:19.821986Z"
+  },
+  "stm32h743-rm0433": {
+    "part": "STM32H743/753 RM0433",
+    "vendor": "STMicroelectronics",
+    "official_url": "https://www.st.com/resource/en/reference_manual/rm0433-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+    "etag": "",
+    "last_modified": "",
+    "sha256": "672a9433d6602da224e5215f571beed2be0e683cb025526f4afe9db61c26b6a0",
+    "size_bytes": 66378901,
+    "local_file": "datasheets/cache/stm32h743-rm0433.pdf",
+    "synced_at": "2026-12-21T09:58:21.557504Z"
+  },
+  "stm32f405-ds": {
+    "part": "STM32F405RG",
+    "vendor": "STMicroelectronics",
+    "official_url": "https://www.st.com/resource/en/datasheet/dm00037051.pdf",
+    "etag": "",
+    "last_modified": "",
+    "sha256": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22",
+    "size_bytes": 2792056,
+    "local_file": "datasheets/cache/stm32f405-ds.pdf",
+    "synced_at": "2026-12-21T09:58:22.029508Z"
+  },
+  "stm32f722-ds": {
+    "part": "STM32F722RE",
+    "vendor": "STMicroelectronics",
+    "official_url": "https://www.st.com/resource/en/datasheet/stm32f722ic.pdf",
+    "etag": "",
+    "last_modified": "",
+    "sha256": "606eed9689ec9ad9117e83dccf37c2d9c80dc30f0a5b4899f422029b85702665",
+    "size_bytes": 3135239,
+    "local_file": "datasheets/cache/stm32f722-ds.pdf",
+    "synced_at": "2026-12-21T09:58:22.441874Z"
+  },
+  "stm32g474-ds": {
+    "part": "STM32G474CE",
+    "vendor": "STMicroelectronics",
+    "official_url": "https://www.st.com/resource/en/datasheet/stm32g474cb.pdf",
+    "etag": "",
+    "last_modified": "",
+    "sha256": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add",
+    "size_bytes": 3062163,
+    "local_file": "datasheets/cache/stm32g474-ds.pdf",
+    "synced_at": "2026-12-21T09:58:23.005331Z"
+  },
+  "esp32s3-ds": {
+    "part": "ESP32-S3",
+    "vendor": "Espressif",
+    "official_url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+    "etag": "",
+    "last_modified": "",
+    "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f",
+    "size_bytes": 1098115,
+    "local_file": "datasheets/cache/esp32s3-ds.pdf",
+    "synced_at": "2026-12-21T09:58:23.090328Z"
+  },
+  "rp2350-ds": {
+    "part": "RP2350",
+    "vendor": "Raspberry Pi",
+    "official_url": "https://pip.raspberrypi.com/documents/RP-008373-DS-rp2350-datasheet.pdf",
+    "etag": "W/\"19803344c5f3a97ebdba9246fec13ed5\"",
+    "last_modified": "Fri, 20 Nov 2026 12:06:59 GMT",
+    "sha256": "b048edd5bed92643912697e04c70f3e482c9b7db88375863d21faf1cae09c537",
+    "size_bytes": 11097563,
+    "local_file": "datasheets/cache/rp2350-ds.pdf",
+    "synced_at": "2026-12-21T09:58:24.032735Z"
+  },
+  "bmi088-ds": {
+    "part": "BMI088",
+    "vendor": "Bosch Sensortec",
+    "official_url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf",
+    "etag": "",
+    "last_modified": "Mon, 14 Dec 2026 09:22:03 GMT",
+    "sha256": "53ab734dba49ac202fa6182fc2b545df6c6d7459c9fec6e851a1209e6bac417e",
+    "size_bytes": 1368590,
+    "local_file": "datasheets/cache/bmi088-ds.pdf",
+    "synced_at": "2026-12-21T09:58:26.766910Z"
+  },
+  "bmp390-ds": {
+    "part": "BMP390",
+    "vendor": "Bosch Sensortec",
+    "official_url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp390-ds002.pdf",
+    "etag": "",
+    "last_modified": "Mon, 14 Dec 2026 09:22:06 GMT",
+    "sha256": "8dcf0f74449cb1627e865c7f24d328b76c204d8b9621091ede8c6869fb393e48",
+    "size_bytes": 1930878,
+    "local_file": "datasheets/cache/bmp390-ds.pdf",
+    "synced_at": "2026-12-21T09:58:29.271122Z"
+  },
+  "ms5611-ds": {
+    "part": "MS5611-01BA03",
+    "vendor": "TE Connectivity",
+    "official_url": "https://www.te.com.cn/chn-zh/product-MS561101BA03-50.html",
+    "etag": "W/\"55bb7-66321e6640a00:dtagent10351261123132658fYMN\"",
+    "last_modified": "Mon, 21 Dec 2026 09:58:29 GMT",
+    "sha256": "6e93473a669f13f28aff2ff95c4c8b4a88ff493848cc460d5aa77a4653265dc4",
+    "size_bytes": 347002,
+    "local_file": "datasheets/cache/ms5611-ds.html",
+    "synced_at": "2026-12-21T09:58:30.817293Z"
+  },
+  "zedf9p-ds": {
+    "part": "u-blox ZED-F9P",
+    "vendor": "u-blox",
+    "official_url": "https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf",
+    "etag": "\"65fd2e60-139527\"",
+    "last_modified": "Fri, 22 Mar 2024 07:08:16 GMT",
+    "sha256": "88b3f1a46b64afc50b1b2c84ace29edbe0f3a74ddeb2d5ad02162a0c7c8bda7b",
+    "size_bytes": 1283367,
+    "local_file": "datasheets/cache/zedf9p-ds.pdf",
+    "synced_at": "2026-12-21T09:58:30.913158Z"
+  }
+}
